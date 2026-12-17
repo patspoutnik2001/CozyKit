@@ -1,5 +1,6 @@
 import SwiftUI
 import CozyKit
+import CozyKitTemplates
 
 /// A scrollable showcase of every CozyKit component, like a demo scene in a Unity asset pack.
 /// Drop `GalleryView()` into any app to explore, or copy snippets from here.
@@ -29,6 +30,7 @@ public struct GalleryView: View {
     @State private var showSheet = false
     @State private var showOnboarding = false
     @State private var plan = "Free"
+    @State private var showShowcase = false
 
     public init() {}
 
@@ -65,6 +67,7 @@ public struct GalleryView: View {
             VStack(alignment: .leading, spacing: 36) {
                 Group {
                     header
+                    showcaseCard
                     colors
                     palette
                     buttons
@@ -104,6 +107,14 @@ public struct GalleryView: View {
                            title: { $0 }, subtitle: { planHints[$0] })
             CozyButton("Choose plan") { showSheet = false }
         }
+        .fullScreenCover(isPresented: $showShowcase) {
+            ZStack(alignment: .topTrailing) {
+                CozyTemplatesShowcase()
+                CozyIconButton(systemImage: "xmark", label: "Close demo", size: 36) { showShowcase = false }
+                    .padding(.trailing, 16)
+                    .padding(.top, 6)
+            }
+        }
         .fullScreenCover(isPresented: $showOnboarding) {
             CozyOnboardingPager(pages: onboardingPages) { showOnboarding = false }
         }
@@ -129,6 +140,20 @@ public struct GalleryView: View {
                 Text("A playful, tactile SwiftUI design system.")
                     .font(CozyFont.body)
                     .foregroundColor(.secondary)
+            }
+        }
+    }
+
+    private var showcaseCard: some View {
+        CozyCard(tone: .matcha) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Try the full demo app").font(CozyFont.title)
+                Text("Welcome, sign up, lessons, shop, leaderboard, stats and profile, all built from ready-made screen templates.")
+                    .font(CozyFont.body)
+                    .foregroundColor(.secondary)
+                CozyButton("Open demo app", systemImage: "play.fill", size: .medium, fullWidth: false) {
+                    showShowcase = true
+                }
             }
         }
     }

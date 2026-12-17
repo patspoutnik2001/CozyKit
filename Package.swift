@@ -6,11 +6,13 @@ let package = Package(
     platforms: [.iOS(.v16)],
     products: [
         .library(name: "CozyKit", targets: ["CozyKit"]),
+        .library(name: "CozyKitTemplates", targets: ["CozyKitTemplates"]),
         .library(name: "CozyKitGallery", targets: ["CozyKitGallery"])
     ],
     targets: [
         .target(name: "CozyKit"),
-        .target(name: "CozyKitGallery", dependencies: ["CozyKit"]),
-        .testTarget(name: "CozyKitTests", dependencies: ["CozyKit"])
+        .target(name: "CozyKitTemplates", dependencies: ["CozyKit"]),
+        .target(name: "CozyKitGallery", dependencies: ["CozyKit", "CozyKitTemplates"]),
+        .testTarget(name: "CozyKitTests", dependencies: ["CozyKit", "CozyKitTemplates"])
     ]
 )

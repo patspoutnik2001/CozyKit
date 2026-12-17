@@ -13,6 +13,7 @@ private struct CozyDialogModifier: ViewModifier {
     let confirmTone: CozyTone
     let cancelTitle: LocalizedStringKey?
     let onConfirm: (() -> Void)?
+    let onCancel: (() -> Void)?
 
     func body(content: Content) -> some View {
         content.overlay {
@@ -20,7 +21,7 @@ private struct CozyDialogModifier: ViewModifier {
                 if isPresented {
                     Color.black.opacity(0.45)
                         .ignoresSafeArea()
-                        .onTapGesture { dismiss(confirmed: false) }
+                        .onTapGesture { dismiss(.outside) }
                         .transition(.opacity)
                         .accessibilityHidden(true)
 
@@ -48,9 +49,9 @@ private struct CozyDialogModifier: ViewModifier {
                 .foregroundColor(p.textSecondary)
                 .multilineTextAlignment(.center)
             VStack(spacing: 6) {
-                CozyButton(confirmTitle, tone: confirmTone) { dismiss(confirmed: true) }
+                CozyButton(confirmTitle, tone: confirmTone) { dismiss(.confirm) }
                 if let cancelTitle {
-                    CozyButton(cancelTitle, tone: .neutral, variant: .outline) { dismiss(confirmed: false) }
+                    CozyButton(cancelTitle, tone: .neutral, variant: .outline) { dismiss(.cancel) }
                 }
             }
             .padding(.top, 8)
@@ -64,9 +65,15 @@ private struct CozyDialogModifier: ViewModifier {
         .accessibilityAddTraits(.isModal)
     }
 
-    private func dismiss(confirmed: Bool) {
+    private enum Choice { case confirm, cancel, outside }
+
+    private func dismiss(_ choice: Choice) {
         isPresented = false
-        if confirmed { onConfirm?() }
+        switch choice {
+        case .confirm: onConfirm?()
+        case .cancel: onCancel?()
+        case .outside: break   // tapping the dimmed background just closes the dialog
+        }
     }
 }
 
@@ -184,11 +191,12 @@ public extension View {
                     confirmTitle: LocalizedStringKey = "OK",
                     confirmTone: CozyTone = .matcha,
                     cancelTitle: LocalizedStringKey? = nil,
-                    onConfirm: (() -> Void)? = nil) -> some View {
+                    onConfirm: (() -> Void)? = nil,
+                    onCancel: (() -> Void)? = nil) -> some View {
         modifier(CozyDialogModifier(isPresented: isPresented, mood: mood, title: title,
                                     message: message, confirmTitle: confirmTitle,
                                     confirmTone: confirmTone, cancelTitle: cancelTitle,
-                                    onConfirm: onConfirm))
+                                    onConfirm: onConfirm, onCancel: onCancel))
     }
 
     /// A bottom sheet with a grabber that can be dragged down to dismiss.

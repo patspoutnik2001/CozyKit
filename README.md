@@ -11,7 +11,7 @@ controls, a built-in vector mascot (**Mochi**) and gamified feedback (streaks, X
 ## Install
 
 In Xcode: **File → Add Package Dependencies…** and paste the repository URL.
-Add `CozyKit` to your app target. Add `CozyKitGallery` too if you want the demo screen.
+Add `CozyKit` to your app target. Add `CozyKitTemplates` for the ready-made screens and `CozyKitGallery` for the component gallery.
 
 Or in `Package.swift`:
 
@@ -140,6 +140,38 @@ CozyChartLegend(slices: slices)
 CozyStatCard("Lessons", value: "128", delta: "+12%", trend: [3, 5, 4, 7, 6, 9, 12])
 CozyActivityGrid(values: dailyMinutes)                      // 7 rows, one column per week
 ```
+
+## Screen templates
+
+`CozyKitTemplates` is a second library with complete, ready-made screens built **only** from the
+components above. Use them as they are, or copy a file into your project and edit it.
+
+```swift
+import CozyKitTemplates
+
+@main
+struct DemoApp: App {
+    var body: some Scene {
+        WindowGroup { CozyTemplatesShowcase() }   // click through the whole demo app
+    }
+}
+```
+
+| Template | What it gives you |
+| --- | --- |
+| `CozyWelcomeScreen` | Mochi, headline, "Get started" and "I already have an account" |
+| `CozyLoginScreen` / `CozySignUpScreen` | Validated forms, loading button, error banner, optional Apple / Google buttons |
+| `CozyHomeScreen` | Stats in the top bar, level, weekly streak and the lesson path |
+| `CozyLessonScreen` | A full quiz: progress, hearts, feedback bar, quit dialog, celebration or "out of hearts" |
+| `CozyProfileScreen` | Avatar, level, key numbers, streak week and achievement badges |
+| `CozySettingsScreen` | Grouped rows with toggles, language, log out and delete-account dialogs |
+| `CozyShopScreen` | Gem balance, daily reward chest and a list of power-ups to buy |
+| `CozyLeaderboardScreen` | League header, ranked list with promotion and demotion zones |
+| `CozyStatsScreen` | Stat cards, bar chart, donut and activity grid |
+
+The screens only handle the UI. You pass in your data (`CozyUser`, `CozyQuizQuestion`, `CozyShopItem`...)
+and get closures back (`onLogin`, `onFinish`, `onBuy`...), so plugging in your own backend is a matter of
+filling those in. `CozySampleData` contains fake data so everything runs out of the box.
 
 ## Theming
 
