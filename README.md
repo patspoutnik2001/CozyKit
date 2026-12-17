@@ -7,17 +7,22 @@ controls, a built-in vector mascot (**Mochi**) and gamified feedback (streaks, X
 - Light and dark mode
 - Dynamic Type, VoiceOver labels, Reduce Motion respected
 - One theme object to restyle everything
+- 60+ components, 10 ready-made screens and a demo app
+- Looks like this: open [`preview/CozyKit-Preview.pdf`](preview/CozyKit-Preview.pdf) (23 pages)
 
 ## Install
 
 In Xcode: **File → Add Package Dependencies…** and paste the repository URL.
 Add `CozyKit` to your app target. Add `CozyKitTemplates` for the ready-made screens and `CozyKitGallery` for the component gallery.
 
-Or in `Package.swift`:
+Or in `Package.swift` (there is no tagged release yet, so use the `main` branch):
 
 ```swift
-.package(url: "https://github.com/<you>/CozyKit.git", from: "0.1.0")
+.package(url: "https://github.com/<owner>/CozyKit.git", branch: "main")
 ```
+
+> While the repository is private, everyone who wants to use it needs read access (add them as
+> collaborators). Xcode asks for their GitHub account the first time.
 
 ## Try it in 30 seconds
 
@@ -183,7 +188,49 @@ ContentView().cozyTheme(theme)
 
 To change colors, build your own `CozyPalette` and pass it to `CozyTheme(palette:)`.
 
+## Documentation
+
+The API is documented with DocC: a landing page for each library, plus articles on
+[getting started](Sources/CozyKit/CozyKit.docc/GettingStarted.md),
+[theming](Sources/CozyKit/CozyKit.docc/Theming.md),
+[motion](Sources/CozyKit/CozyKit.docc/Motion.md),
+[accessibility](Sources/CozyKit/CozyKit.docc/Accessibility.md),
+[dialogs and sheets](Sources/CozyKit/CozyKit.docc/OverlaysAndSheets.md),
+[building a screen](Sources/CozyKit/CozyKit.docc/BuildingAScreen.md) and
+[customizing the templates](Sources/CozyKitTemplates/CozyKitTemplates.docc/CustomizingTemplates.md).
+
+To browse it as a normal documentation website inside Xcode, open the package and choose
+**Product → Build Documentation** (⌃⇧⌘D).
+
+## Accessibility
+
+Controls have VoiceOver labels, values and traits; text scales with Dynamic Type; animated loops respect
+**Reduce Motion**; colors adapt to dark mode. Be aware that small gray captions and some small colored text
+on the light background are below the WCAG AA goal of 4.5:1 (large, bold text meets 3:1). The
+[accessibility article](Sources/CozyKit/CozyKit.docc/Accessibility.md) lists the measured numbers and what to
+check in your own app.
+
+## Repository layout
+
+| Path | What is in it |
+| --- | --- |
+| `Sources/CozyKit` | The component library: tokens, components, charts, mascot, motion |
+| `Sources/CozyKitTemplates` | Ready-made screens, sample data and the demo app |
+| `Sources/CozyKitGallery` | A scrolling showcase of every component |
+| `Tests/CozyKitTests` | Unit tests for the pure logic (chart math, validation, XP, colors) |
+| `preview` | Preview PDF, motion video and the HTML they are made from |
+
 ## Status
 
-Version 0.1: the core kit. The code has not yet been compiled or run on a Mac, so expect
-small fixes when it is first opened in Xcode. Please open issues for anything that looks off.
+Version 0.1: the first complete version. The code has been syntax-checked and its pure logic is
+unit-tested, but it has **not yet been compiled or run in Xcode or on a device**, so expect small fixes when it
+is first opened. Please open issues for anything that looks off. See the [changelog](CHANGELOG.md).
+
+## Contributing
+
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the checklist for adding a component.
+
+## License
+
+CozyKit is released under the [MIT license](LICENSE). Notes about the font used in the preview files and about
+Apple's SF Symbols are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
