@@ -1,1 +1,134 @@
 # CozyKit
+
+A playful, tactile SwiftUI design system for iPhone apps. Cozy pastel colors, chunky rounded
+controls, a built-in vector mascot (**Mochi**) and gamified feedback (streaks, XP, confetti).
+
+- iOS 16+, Swift 5.9+, no third-party dependencies, no image assets
+- Light and dark mode
+- Dynamic Type, VoiceOver labels, Reduce Motion respected
+- One theme object to restyle everything
+
+## Install
+
+In Xcode: **File → Add Package Dependencies…** and paste the repository URL.
+Add `CozyKit` to your app target. Add `CozyKitGallery` too if you want the demo screen.
+
+Or in `Package.swift`:
+
+```swift
+.package(url: "https://github.com/<you>/CozyKit.git", from: "0.1.0")
+```
+
+## Try it in 30 seconds
+
+```swift
+import SwiftUI
+import CozyKitGallery
+
+@main
+struct DemoApp: App {
+    var body: some Scene {
+        WindowGroup { GalleryView() }
+    }
+}
+```
+
+## Use it
+
+```swift
+import CozyKit
+
+struct WelcomeView: View {
+    @State private var name = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+            MochiView(mood: .cheer, size: 160)
+            Text("Welcome!").font(CozyFont.display)
+            CozyTextField("Your name", text: $name, systemImage: "person.fill")
+            CozyButton("Get started") { /* ... */ }
+        }
+        .padding()
+        .cozyScreenBackground()
+    }
+}
+```
+
+## What is inside
+
+| Area | Components |
+| --- | --- |
+| Tokens | `CozyPalette`, `CozyTone`, `CozyFont`, `CozySpacing`, `CozyRadius`, `CozyTheme`, `CozyHaptics` |
+| Controls | `CozyButton` (solid / outline), `CozyTextField`, `CozyToggleStyle`, `CozyChip`, `CozyChoiceTile`, `CozySegmentedControl`, `CozySlider`, `CozyStepper` |
+| Date & time | `CozyCalendar`, `CozyTimePicker`, `CozyDateTimePicker`, `CozyDateField` (opens a sheet) |
+| Colors | `CozySwatches` (92 pastel colors), `CozySwatchPicker`, `CozyTone.swatch(_:)`, `CozyTone.custom(hex:)` |
+| Containers | `CozyCard`, `CozyAvatar`, `CozyTabBar` |
+| Progress and game | `CozyProgressBar`, `CozyProgressRing`, `CozyStatPill` (streak, hearts, gems, XP), `CozyLessonPath` |
+| Feedback | `CozyFeedbackBar`, `.cozyToast`, `CozyConfetti`, `CozyEmptyState`, `CozyCelebrationView` |
+| Motion | `CozyMotion`, `.cozyAppear`, `.cozyShake`, `.cozyPop`, `.cozyPulse`, `.cozyFloat`, `.cozyShimmer`, `CozySparkleBurst`, `CozyLoader`, `CozySkeleton` |
+| Mascot | `MochiView` with moods: happy, cheer, sad, sleepy, thinking |
+
+Every colorful component takes a `CozyTone`: `.matcha`, `.blueberry`, `.peach`, `.sunny`,
+`.berry`, `.lavender`, `.neutral`.
+
+## Pastel palette
+
+92 named pastel colors (14 hue families x 6 shades, plus 8 neutrals). Any of them works as a tone,
+and the depth edge, tint, ink and accent colors are derived automatically.
+
+```swift
+let bubblegum = CozySwatches.named("Bubblegum Candy")!
+CozyButton("Save", tone: bubblegum.tone) { }
+CozyProgressBar(value: 0.6, tone: .custom(hex: 0xA8E6CF))   // or any hex you like
+
+@State private var color = CozySwatches.all[0]
+CozySwatchPicker(selection: $color)                          // let users choose
+```
+
+## Date and time
+
+```swift
+@State private var date = Date()
+
+CozyDateField("Birthday", selection: $date)                                   // date only
+CozyDateField("Reminder", selection: $date, components: .dateAndTime)         // date + time
+CozyDateTimePicker(selection: $date)                                          // inline
+```
+
+These are custom controls (not wrappers around Apple's `DatePicker`) so they match the look of the
+kit; Apple's pickers can only be tinted. They still use a plain `Date` binding.
+
+## Motion
+
+Everything is animated out of the box (press-and-sink buttons, springy toggles and chips, sliding
+calendar months, shaking wrong answers, sparkles on correct ones, a blinking mascot...). You can also
+use the same effects on your own views. All of them respect **Reduce Motion**.
+
+```swift
+CozyAvatar(initials: "PK").cozyAppear(delay: 0.2)      // pop in (stagger with the delay)
+card.cozyShake(when: hasError)                          // shake when it turns true
+badge.cozyPop(trigger: score)                           // bounce whenever score changes
+icon.cozyPulse()                                        // breathing loop
+mascot.cozyFloat()                                      // floating loop
+placeholder.cozyShimmer()                               // light sweep
+
+CozyButton("Save", isLoading: isSaving) { save() }      // bouncing dots inside the button
+CozyLoader()                                            // three bouncing dots
+CozySkeleton(width: 160)                                // shimmering placeholder
+CozySparkleBurst(trigger: didSucceed)                   // ring of stars
+```
+
+## Theming
+
+```swift
+var theme = CozyTheme.cozy
+theme.radius = CozyRadius(small: 8, medium: 10, large: 16)   // squarer look
+ContentView().cozyTheme(theme)
+```
+
+To change colors, build your own `CozyPalette` and pass it to `CozyTheme(palette:)`.
+
+## Status
+
+Version 0.1: the core kit. The code has not yet been compiled or run on a Mac, so expect
+small fixes when it is first opened in Xcode. Please open issues for anything that looks off.

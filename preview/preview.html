@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CozyKit — Component Preview</title>
+<style>
+@import url('fonts.css');
+:root{
+  --bg:#FFF8EE; --surface:#FFFFFF; --alt:#F6EEE2; --border:#EADFCF; --bdepth:#DDD0BC;
+  --text:#4B3F52; --text2:#8D8095;
+  --face:#7BCB8F; --depth:#56A56B; --soft:#E4F6E8; --ink:#1E4D2E; --accent:#3C9457;
+}
+.dark{
+  --bg:#2B2433; --surface:#383041; --alt:#443B4F; --border:#51485D; --bdepth:#3A3245;
+  --text:#F6EFF8; --text2:#B5A9BE;
+}
+.t-matcha{--face:#7BCB8F;--depth:#56A56B;--soft:#E4F6E8;--ink:#1E4D2E;--accent:#3C9457}
+.t-blueberry{--face:#86AEF5;--depth:#5F88D6;--soft:#E5EEFF;--ink:#1E3A74;--accent:#3F6FCB}
+.t-peach{--face:#FFAE86;--depth:#E98B60;--soft:#FFEADF;--ink:#6A2E12;--accent:#D0693A}
+.t-sunny{--face:#FFD56A;--depth:#E9B33C;--soft:#FFF4D0;--ink:#5A4310;--accent:#B98308}
+.t-berry{--face:#F47C95;--depth:#D25873;--soft:#FFE3E9;--ink:#6B1F33;--accent:#CC4465}
+.t-lavender{--face:#BBA6F0;--depth:#9983D3;--soft:#EFE9FF;--ink:#3D2A75;--accent:#7B63C4}
+.t-neutral{--face:#F1E8DA;--depth:#DCCFBC;--soft:#FFFFFF;--ink:#4B3F52;--accent:#8D8095}
+.dark .t-matcha{--soft:#2F4A38;--accent:#8EDBA2}
+.dark .t-blueberry{--soft:#2E3B58;--accent:#9DBBF8}
+.dark .t-peach{--soft:#56392F;--accent:#FFB896}
+.dark .t-sunny{--soft:#57492A;--accent:#FFDD85}
+.dark .t-berry{--soft:#573039;--accent:#F79AAF}
+.dark .t-lavender{--soft:#403858;--accent:#C9B9F5}
+.dark .t-neutral{--face:#4A4156;--depth:#372F42;--soft:#383041;--ink:#F6EFF8;--accent:#B5A9BE}
+
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:1200px 800px;margin:0}
+html,body{background:var(--bg)}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:1200px;height:800px;padding:44px 56px 34px;position:relative;overflow:hidden;background:var(--bg);color:var(--text);page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.page h2{font-size:34px;font-weight:900;letter-spacing:-.3px}
+.page .sub{font-size:16px;font-weight:600;color:var(--text2);margin-top:4px;margin-bottom:26px}
+.foot{position:absolute;left:56px;right:56px;bottom:16px;display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--text2)}
+.label{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--text2);margin-bottom:10px}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:14px}
+.grid{display:grid;gap:28px}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 24px;border-radius:16px;
+  background:var(--face);color:var(--ink);font-weight:900;font-size:17px;box-shadow:0 5px 0 var(--depth);margin-bottom:5px}
+.btn svg{width:20px;height:20px}
+.btn.md{padding:12px 20px;box-shadow:0 4px 0 var(--depth);margin-bottom:4px}
+.btn.sm{padding:8px 14px;font-size:14.5px;border-radius:14px;box-shadow:0 3px 0 var(--depth);margin-bottom:3px}
+.btn.fit{display:inline-flex}
+.btn.pressed{transform:translateY(5px);box-shadow:0 0 0 var(--depth)}
+.btn.disabled{background:var(--border);color:var(--text2);box-shadow:0 5px 0 var(--bdepth)}
+.btn.outline{background:var(--surface);border:2px solid var(--border);color:var(--accent);box-shadow:0 5px 0 var(--bdepth)}
+.btn.outline.sm{box-shadow:0 3px 0 var(--bdepth)}
+
+/* ---------- stats / progress ---------- */
+.stat{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:20px;color:var(--accent)}
+.stat svg{width:24px;height:24px;color:var(--face)}
+.bar{height:16px;border-radius:99px;background:var(--alt);position:relative;width:100%}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--face);position:relative}
+.bar>i::after{content:"";position:absolute;left:7px;right:7px;top:3px;height:4px;border-radius:99px;background:rgba(255,255,255,.38)}
+.bar.thin{height:12px}.bar.thin>i::after{height:3px;top:2px;left:5px;right:5px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:2px solid var(--border);
+  background:var(--surface);color:var(--text2);font-weight:800;font-size:14px}
+.chip.on{background:var(--soft);border-color:var(--face);color:var(--accent)}
+.chip svg{width:15px;height:15px}
+.avatar{border-radius:50%;background:var(--face);border:3px solid var(--depth);color:var(--ink);font-weight:900;
+  display:flex;align-items:center;justify-content:center}
+
+/* ---------- inputs ---------- */
+.field{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;border:2px solid var(--border);background:var(--alt);
+  font-weight:700;font-size:17px;color:var(--text2);width:100%}
+.field svg{width:20px;height:20px;color:var(--text2);flex:none}
+.field.focus{background:var(--surface);border-color:#86AEF5;color:var(--text)}
+.field.focus svg{color:#3F6FCB}
+.field.err{border-color:#F47C95}
+.dark .field.focus svg{color:#9DBBF8}
+.errmsg{display:flex;align-items:center;gap:6px;color:#CC4465;font-weight:800;font-size:13.5px;margin-top:6px}
+.dark .errmsg{color:#F79AAF}
+.errmsg svg{width:16px;height:16px}
+.caret{display:inline-block;width:2px;height:20px;background:#3F6FCB;vertical-align:-4px;margin-left:1px}
+.trow{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px}
+.toggle{width:54px;height:32px;border-radius:99px;background:var(--border);box-shadow:0 3px 0 var(--bdepth);position:relative;margin-bottom:3px}
+.toggle::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.14)}
+.toggle.on{background:var(--face);box-shadow:0 3px 0 var(--depth)}
+.toggle.on::after{left:26px}
+
+/* ---------- choice tiles / cards ---------- */
+.choice{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--surface);
+  border:2px solid var(--border);box-shadow:0 4px 0 var(--bdepth);margin-bottom:4px;font-weight:800;font-size:18px;color:var(--text)}
+.choice .em{font-size:28px;line-height:1}
+.choice small{display:block;font-size:13px;font-weight:700;color:var(--text2)}
+.choice .grow{flex:1}
+.choice.sel{background:var(--soft);border-color:var(--face);box-shadow:0 4px 0 var(--depth);color:var(--accent)}
+.choice.ok{background:var(--soft);border-color:var(--face);box-shadow:0 4px 0 var(--depth);color:var(--accent)}
+.choice.no{background:var(--soft);border-color:var(--face);box-shadow:0 4px 0 var(--depth);color:var(--accent)}
+.choice .st{width:26px;height:26px;color:var(--face)}
+.card{border-radius:24px;padding:16px;background:var(--surface);border:2px solid var(--border);box-shadow:0 4px 0 var(--bdepth);margin-bottom:4px}
+.card.tone{background:var(--soft);border-color:var(--face);box-shadow:0 4px 0 var(--depth)}
+
+/* ---------- swatches ---------- */
+.sw{border-radius:20px;overflow:hidden;border:2px solid var(--border);background:var(--surface)}
+.sw .top{padding:18px 14px;font-weight:900;font-size:17px;color:var(--ink);background:var(--face);box-shadow:inset 0 -6px 0 var(--depth)}
+.sw .bot{display:flex;font-size:11px;font-weight:800;color:var(--text2)}
+.sw .bot span{flex:1;padding:8px 10px;display:flex;align-items:center;gap:6px}
+.sw .bot b{width:14px;height:14px;border-radius:5px;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+
+/* ---------- toast / tabbar / feedback ---------- */
+.toast{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;background:var(--face);color:var(--ink);
+  font-weight:900;font-size:17px;box-shadow:0 4px 0 var(--depth);margin-bottom:4px}
+.toast svg{width:20px;height:20px}
+.tabbar{display:flex;background:var(--surface);border-top:2px solid var(--border);padding:8px 0}
+.tabbar .tab{flex:1;display:flex;justify-content:center}
+.tabbar .ic{width:58px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--text2);border:2px solid transparent}
+.tabbar .ic svg{width:25px;height:25px}
+.tabbar .ic.on{background:var(--soft);border-color:var(--face);color:var(--accent)}
+.fbar{background:var(--soft);border-top:2px solid var(--face);padding:16px 20px 18px}
+.fbar .h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fbar .t{font-size:24px;font-weight:900;color:var(--accent);line-height:1.1}
+.fbar .m{font-size:16px;font-weight:700;color:var(--accent)}
+
+/* ---------- phone ---------- */
+.phone{width:300px;height:566px;border-radius:44px;background:var(--bg);border:9px solid #2a2230;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 18px 40px rgba(75,63,82,.22)}
+.phone .notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:92px;height:24px;border-radius:99px;background:#2a2230;z-index:5}
+.phone .body{flex:1;padding:44px 16px 10px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.phone .top{display:flex;align-items:center;gap:10px}
+.phone .x{width:22px;height:22px;color:var(--text2);flex:none}
+.phone h4{font-size:21px;font-weight:900;line-height:1.15}
+.cap{text-align:center;font-weight:800;font-size:13px;color:var(--text2);margin-top:12px}
+
+/* ---------- path ---------- */
+.node{width:76px;height:76px;border-radius:50%;background:var(--face);box-shadow:0 6px 0 var(--depth);display:flex;align-items:center;justify-content:center;color:var(--ink);position:relative}
+.node svg.i{width:32px;height:32px}
+.node.locked{background:var(--border);box-shadow:0 6px 0 var(--bdepth);color:var(--text2)}
+.node .ring{position:absolute;left:-12px;top:-12px;width:100px;height:100px;transform:rotate(-90deg)}
+.pathcol{display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:6px}
+
+.confetti i{position:absolute;display:block;border-radius:2px}
+svg.mochi{display:block;overflow:visible}
+[data-icon]{display:inline-flex}
+
+/* ---------- palette / date / pickers ---------- */
+.fam{display:flex;flex-direction:column;gap:7px}
+.fam .nm{font-size:12px;font-weight:800;color:var(--text2);letter-spacing:.3px}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:50%;margin-bottom:3px;position:relative;display:flex;align-items:center;justify-content:center}
+.dot.sel{outline:3px solid var(--text);outline-offset:0}
+.dot svg{width:16px;height:16px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-h .t{font-size:22px;font-weight:900}
+.rbtn{width:38px;height:38px;border-radius:50%;background:var(--alt);box-shadow:0 3px 0 var(--bdepth);display:flex;align-items:center;justify-content:center;color:var(--text2);margin-bottom:3px}
+.rbtn svg{width:16px;height:16px}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 4px;text-align:center}
+.cal-w span{font-size:13px;font-weight:900;color:var(--text2);padding-bottom:6px}
+.cal-g span{height:42px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;border-radius:14px;border:2px solid transparent}
+.cal-g span.today{border-color:var(--face);color:var(--accent)}
+.cal-g span.sel{background:var(--face);color:var(--ink);box-shadow:0 3px 0 var(--depth)}
+.cal-g span.off{opacity:.3}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tnum{width:84px;height:68px;border-radius:16px;background:var(--soft);border:2px solid var(--face);box-shadow:0 4px 0 var(--depth);margin-bottom:4px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.ampm{display:flex;flex-direction:column;gap:8px;margin-left:6px}
+.ampm div{width:56px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14.5px;background:var(--alt);box-shadow:0 3px 0 var(--bdepth);color:var(--text2);margin-bottom:3px}
+.ampm div.on{background:var(--face);color:var(--ink);box-shadow:0 3px 0 var(--depth)}
+.dfield{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--alt);border:2px solid var(--border);width:100%}
+.dfield svg{width:20px;height:20px;color:var(--accent)}
+.dfield .l{font-size:12.5px;font-weight:700;color:var(--text2);line-height:1.1}
+.dfield .v{font-size:18px;font-weight:800;line-height:1.2}
+.seg{display:flex;gap:4px;padding:4px 4px 7px;border-radius:16px;background:var(--alt);border:2px solid var(--border)}
+.seg div{flex:1;text-align:center;padding:10px 0;font-weight:900;font-size:14.5px;color:var(--text2);border-radius:12px}
+.seg div.on{background:var(--face);color:var(--ink);box-shadow:0 3px 0 var(--depth)}
+.slider{position:relative;height:38px}
+.slider .tr{position:absolute;left:0;right:0;top:11px;height:16px;border-radius:99px;background:var(--alt)}
+.slider .fl{position:absolute;left:0;top:11px;height:16px;border-radius:99px;background:var(--face)}
+.slider .th{position:absolute;top:3px;width:32px;height:32px;border-radius:50%;background:#fff;border:5px solid var(--face);box-shadow:0 3px 0 var(--depth)}
+.stp{display:flex;align-items:center;gap:16px}
+.stp .b{width:46px;height:46px;border-radius:50%;background:var(--face);box-shadow:0 4px 0 var(--depth);margin-bottom:4px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.stp .b.dis{background:var(--border);box-shadow:0 4px 0 var(--bdepth);color:var(--text2)}
+.stp .b svg{width:18px;height:18px}
+.stp .n{font-size:28px;font-weight:900;color:var(--accent);min-width:48px;text-align:center}
+.rbtn [data-icon]{width:16px;height:16px}
+.stp .b [data-icon]{width:18px;height:18px}
+.dfield>[data-icon]:first-child{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page" style="display:flex;align-items:center;gap:60px;padding-left:90px">
+  <div style="flex:1">
+    <div class="chip on t-lavender" style="margin-bottom:22px">SwiftUI design system · iOS 16+</div>
+    <div style="font-size:104px;font-weight:900;letter-spacing:-3px;line-height:.95">Cozy<span style="color:#56A56B">Kit</span></div>
+    <p style="font-size:24px;font-weight:700;color:var(--text2);margin-top:20px;max-width:560px;line-height:1.35">
+      A playful, tactile, mascot-driven component library. Bright flat vectors, chunky rounded controls and gamified feedback.</p>
+    <div class="row" style="margin-top:34px;gap:10px">
+      <span class="chip on t-matcha">Light + dark mode</span>
+      <span class="chip on t-blueberry">No image assets</span>
+      <span class="chip on t-peach">Dynamic Type</span>
+      <span class="chip on t-sunny">VoiceOver labels</span>
+    </div>
+    <div class="row" style="margin-top:36px;gap:22px">
+      <div class="btn md fit t-matcha" style="padding:14px 30px">Get started</div>
+      <div class="btn md fit outline t-blueberry" style="padding:14px 30px">Browse components</div>
+    </div>
+  </div>
+  <div style="width:420px;display:flex;justify-content:center"><svg class="mochi" data-mochi="cheer" data-size="400" data-tone="peach"></svg></div>
+  <div class="foot"><span>Component preview · v0.1</span><span>Rendered from the design spec with HTML/CSS — the Swift package draws the same design natively</span></div>
+</section>
+
+<!-- ============ 2. TOKENS ============ -->
+<section class="page">
+  <h2>Design tokens</h2>
+  <p class="sub">Seven tones. Each has a bright <b>face</b>, a darker <b>depth</b> edge, a pastel <b>soft</b> tint, dark <b>ink</b> for text on the face, and an <b>accent</b> for text on the screen.</p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:18px 20px" id="swatches"></div>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr;margin-top:30px;gap:40px">
+    <div>
+      <div class="label">Typography · rounded heavy</div>
+      <div style="font-size:42px;font-weight:900;line-height:1.1">Display 34 heavy</div>
+      <div style="font-size:26px;font-weight:900;margin-top:6px">Title — Lesson complete!</div>
+      <div style="font-size:19px;font-weight:800;margin-top:6px">Headline — Choose your level</div>
+      <div style="font-size:17px;font-weight:700;margin-top:6px">Body — Practice a little every day to keep your streak.</div>
+      <div style="font-size:14px;font-weight:700;margin-top:6px;color:var(--text2)">Caption — 7 day streak</div>
+    </div>
+    <div>
+      <div class="label">Shape & depth</div>
+      <div class="row" style="gap:26px">
+        <div style="text-align:center"><div class="btn t-matcha" style="width:96px;height:56px;padding:0"></div><div class="cap">radius 16<br>depth 4–5</div></div>
+        <div style="text-align:center"><div class="card" style="width:96px;height:72px"></div><div class="cap">radius 24<br>edge 4</div></div>
+        <div style="text-align:center"><div class="node t-peach" style="margin:0 auto"></div><div class="cap" style="margin-top:14px">round<br>depth 6</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>CozyPalette · CozyFont · CozySpacing · CozyRadius</span><span>2 / 13</span></div>
+</section>
+
+<!-- ============ 3. BUTTONS ============ -->
+<section class="page">
+  <h2>Buttons</h2>
+  <p class="sub">Tactile: each button sits on a thick edge and sinks when pressed, with a light haptic tap.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:34px 56px">
+    <div>
+      <div class="label">Solid · large</div>
+      <div class="col" style="gap:10px">
+        <div class="btn t-matcha">Continue</div>
+        <div class="btn t-blueberry"><span data-icon="person" ></span>Add friends</div>
+        <div class="btn t-peach">Claim reward</div>
+        <div class="btn t-berry">Delete account</div>
+      </div>
+    </div>
+    <div>
+      <div class="label">Outline · states · sizes</div>
+      <div class="col" style="gap:10px">
+        <div class="btn outline t-blueberry">Maybe later</div>
+        <div class="btn pressed t-matcha" style="opacity:.98">Pressed (sunk)</div>
+        <div class="btn disabled">Disabled</div>
+        <div class="row" style="gap:12px;align-items:flex-start;margin-top:4px">
+          <div class="btn sm fit t-peach">Small</div>
+          <div class="btn md fit t-lavender">Medium</div>
+          <div class="btn md fit t-sunny">Sunny</div>
+          <div class="btn sm fit outline t-neutral">Outline</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="label" style="margin-top:34px">In context</div>
+  <div class="card" style="max-width:640px;display:flex;align-items:center;gap:16px;padding:18px 20px">
+    <svg class="mochi" data-mochi="thinking" data-size="76" data-tone="peach"></svg>
+    <div style="flex:1"><div style="font-weight:900;font-size:20px">Ready for today's lesson?</div><div style="font-weight:700;font-size:14px;color:var(--text2)">5 minutes keeps your streak alive.</div></div>
+    <div class="btn sm fit outline t-blueberry">Not now</div><div class="btn md fit t-matcha">Start</div>
+  </div>
+  <div class="foot"><span>CozyButton · CozyButtonStyle · CozyOutlineButtonStyle</span><span>3 / 13</span></div>
+</section>
+
+<!-- ============ 4. GAME UI ============ -->
+<section class="page">
+  <h2>Stats, progress &amp; chips</h2>
+  <p class="sub">Gamified building blocks for streaks, hearts, gems, XP and goals.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:30px 56px">
+    <div>
+      <div class="label">Stat pills</div>
+      <div class="row" style="gap:26px">
+        <span class="stat t-peach"><span data-icon="flame"></span>12</span>
+        <span class="stat t-berry"><span data-icon="heart"></span>5</span>
+        <span class="stat t-blueberry"><span data-icon="diamond"></span>340</span>
+        <span class="stat t-sunny"><span data-icon="bolt"></span>1280</span>
+      </div>
+    </div>
+    <div>
+      <div class="label">Chips</div>
+      <div class="row" style="gap:10px">
+        <span class="chip on t-blueberry">Food</span><span class="chip">Travel</span><span class="chip">Work</span>
+        <span class="chip on t-matcha"><span data-icon="check"></span>Done</span>
+        <span class="chip on t-sunny"><span data-icon="star"></span>New</span>
+      </div>
+    </div>
+    <div>
+      <div class="label">Progress bars</div>
+      <div class="col" style="gap:16px">
+        <div class="bar t-matcha"><i style="width:68%"></i></div>
+        <div class="bar thin t-blueberry"><i style="width:42%"></i></div>
+        <div class="bar thin t-peach"><i style="width:85%"></i></div>
+        <div class="bar thin t-lavender"><i style="width:18%"></i></div>
+      </div>
+    </div>
+    <div>
+      <div class="label">Avatars &amp; rings</div>
+      <div class="row" style="gap:20px">
+        <div class="avatar t-lavender" style="width:64px;height:64px;font-size:24px">PK</div>
+        <div class="avatar t-matcha" style="width:64px;height:64px;font-size:24px">AB</div>
+        <div class="avatar t-peach" style="width:64px;height:64px;font-size:24px">MJ</div>
+        <div class="avatar t-blueberry" style="width:44px;height:44px;font-size:16px">LS</div>
+        <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#EADFCF" stroke-width="9"/>
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#FFD56A" stroke-width="9" stroke-linecap="round" stroke-dasharray="120 201" transform="rotate(-90 40 40)"/>
+          <text x="40" y="46" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="18" fill="#4B3F52">60%</text></svg>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:30px" class="label">Header bar example</div>
+  <div class="card" style="display:flex;align-items:center;gap:18px;max-width:700px;padding:14px 20px">
+    <div class="avatar t-lavender" style="width:48px;height:48px;font-size:18px">PK</div>
+    <div style="flex:1"><div style="font-weight:900;font-size:18px">Patryk</div><div style="font-weight:700;font-size:13px;color:var(--text2)">Level 7 · 7 day streak</div></div>
+    <span class="stat t-peach"><span data-icon="flame"></span>7</span>
+    <span class="stat t-berry"><span data-icon="heart"></span>5</span>
+    <span class="stat t-blueberry"><span data-icon="diamond"></span>340</span>
+  </div>
+  <div class="foot"><span>CozyStatPill · CozyProgressBar · CozyProgressRing · CozyChip · CozyAvatar</span><span>4 / 13</span></div>
+</section>
+
+<!-- ============ 5. INPUTS ============ -->
+<section class="page">
+  <h2>Inputs</h2>
+  <p class="sub">Text fields highlight on focus and show friendly errors. Toggles use the same chunky edge.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:34px 60px">
+    <div class="col" style="gap:18px">
+      <div><div class="label">Default</div><div class="field"><span data-icon="person"></span>Your name</div></div>
+      <div><div class="label">Focused</div><div class="field focus"><span data-icon="person"></span><span>Patryk<span class="caret"></span></span></div></div>
+      <div><div class="label">Error</div><div class="field err"><span data-icon="lock"></span><span style="color:var(--text)">••••</span></div>
+        <div class="errmsg"><span data-icon="alert"></span>At least 6 characters</div></div>
+    </div>
+    <div class="col" style="gap:20px">
+      <div class="label" style="margin-bottom:0">Toggles</div>
+      <div class="trow">Daily reminders <div class="toggle on t-matcha"></div></div>
+      <div class="trow">Sound effects <div class="toggle"></div></div>
+      <div class="trow">Dark mode <div class="toggle on t-blueberry"></div></div>
+      <div class="trow">Friend quests <div class="toggle on t-lavender"></div></div>
+      <div class="label" style="margin:10px 0 0">Search-style chips</div>
+      <div class="row" style="gap:10px"><span class="chip on t-peach">Beginner</span><span class="chip">Intermediate</span><span class="chip">Advanced</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>CozyTextField · CozyToggleStyle</span><span>5 / 13</span></div>
+</section>
+
+
+<!-- ============ PALETTE ============ -->
+<section class="page">
+  <h2>Pastel palette · 92 colors</h2>
+  <p class="sub">14 hue families × 6 shades plus 8 neutrals. Every color works as a tone: depth edge, soft tint, ink and accent are derived automatically.</p>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:20px 34px" id="palette"></div>
+  <div class="row" style="margin-top:22px;gap:28px;align-items:flex-start">
+    <div style="flex:1">
+      <div class="label">Pick a color → use it anywhere (swatch picker)</div>
+      <div class="row" style="gap:14px">
+        <div class="card tone" id="demoCard" style="flex:1"><div style="font-weight:900;font-size:17px;color:var(--accent);margin-bottom:10px" id="demoName">Bubblegum Candy</div>
+          <div class="row" style="gap:12px"><div class="avatar" id="demoAv" style="width:48px;height:48px;font-size:18px">PK</div><span class="chip on"><span data-icon="check"></span>Selected</span><div class="bar" style="flex:1"><i style="width:65%"></i></div></div></div>
+        <div class="btn fit" id="demoBtn" style="padding:16px 34px;align-self:center">Looks good</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>CozySwatches.all · CozySwatchPicker · CozyTone.swatch(_:) · CozyTone.custom(hex:)</span><span>6 / 13</span></div>
+</section>
+
+<!-- ============ DATE & TIME ============ -->
+<section class="page">
+  <h2>Date &amp; time pickers</h2>
+  <p class="sub">Custom-styled so they match the kit (native iOS pickers can only be tinted). Plain <code>Date</code> binding, locale-aware, VoiceOver-friendly.</p>
+  <div class="grid" style="grid-template-columns:420px 1fr;gap:44px;align-items:start">
+    <div>
+      <div class="label">CozyCalendar</div>
+      <div class="card t-matcha" style="padding:18px">
+        <div class="cal-h"><div class="rbtn"><span data-icon="chevl"></span></div><div class="t">December 2026</div><div class="rbtn"><span data-icon="chevr"></span></div></div>
+        <div class="cal-w"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="cal-g" id="calg"></div>
+      </div>
+      <div class="cap" style="text-align:left;margin-top:6px">Outlined = today · filled = selected · faded = outside allowed range</div>
+    </div>
+    <div class="col" style="gap:22px">
+      <div>
+        <div class="label">CozyTimePicker</div>
+        <div class="card" style="padding:18px 22px">
+          <div class="row" style="justify-content:center;gap:10px;flex-wrap:nowrap;align-items:center">
+            <div class="tcol t-blueberry"><div class="rbtn"><span data-icon="chevu"></span></div><div class="tnum">08</div><div class="rbtn"><span data-icon="chevd"></span></div></div>
+            <div style="font-size:40px;font-weight:900;color:var(--text2);padding-bottom:4px">:</div>
+            <div class="tcol t-blueberry"><div class="rbtn"><span data-icon="chevu"></span></div><div class="tnum">30</div><div class="rbtn"><span data-icon="chevd"></span></div></div>
+            <div class="ampm t-blueberry"><div class="on">AM</div><div>PM</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="label">CozyDateField → opens the picker in a sheet</div>
+        <div class="col" style="gap:10px">
+          <div class="dfield t-matcha"><span data-icon="calendar"></span><div style="flex:1"><div class="l">Birthday</div><div class="v">Dec 24, 2026</div></div><span data-icon="chevd" style="width:14px;height:14px;color:var(--text2)"></span></div>
+          <div class="dfield t-lavender"><span data-icon="calendar"></span><div style="flex:1"><div class="l">Reminder</div><div class="v">Dec 24, 2026 at 8:30 AM</div></div><span data-icon="chevd" style="width:14px;height:14px;color:var(--text2)"></span></div>
+          <div class="dfield t-blueberry"><span data-icon="clock"></span><div style="flex:1"><div class="l">Wake up</div><div class="v">8:30 AM</div></div><span data-icon="chevd" style="width:14px;height:14px;color:var(--text2)"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>CozyCalendar · CozyTimePicker · CozyDateTimePicker(components:) · CozyDateField</span><span>7 / 13</span></div>
+</section>
+
+<!-- ============ MORE CONTROLS ============ -->
+<section class="page">
+  <h2>Segmented control, slider &amp; stepper</h2>
+  <p class="sub">More tactile inputs with the same chunky edge. All of them accept any tone, including the pastel palette.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:36px 60px">
+    <div class="col" style="gap:14px">
+      <div class="label">Segmented control</div>
+      <div class="seg t-matcha"><div class="on">Day</div><div>Week</div><div>Month</div></div>
+      <div class="seg t-lavender"><div>List</div><div class="on">Grid</div><div>Map</div></div>
+      <div class="label" style="margin-top:14px">Slider</div>
+      <div style="font-weight:800;font-size:13px;color:var(--text2)">Volume 40%</div>
+      <div class="slider t-blueberry"><div class="tr"></div><div class="fl" style="width:calc(16px + (100% - 32px)*.4)"></div><div class="th" style="left:calc((100% - 32px)*.4)"></div></div>
+      <div style="font-weight:800;font-size:13px;color:var(--text2)">Difficulty 80%</div>
+      <div class="slider t-peach"><div class="tr"></div><div class="fl" style="width:calc(16px + (100% - 32px)*.8)"></div><div class="th" style="left:calc((100% - 32px)*.8)"></div></div>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="label">Stepper</div>
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between"><span style="font-weight:900;font-size:18px">Servings</span>
+        <div class="stp t-peach"><div class="b"><span data-icon="minus"></span></div><div class="n">2</div><div class="b"><span data-icon="plus"></span></div></div></div>
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between"><span style="font-weight:900;font-size:18px">Daily goal (min)</span>
+        <div class="stp t-matcha"><div class="b dis"><span data-icon="minus"></span></div><div class="n">0</div><div class="b"><span data-icon="plus"></span></div></div></div>
+      <div class="label" style="margin-top:14px">Combined in a settings card</div>
+      <div class="card tone t-lavender" style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-weight:900;font-size:18px;color:var(--accent)">Practice reminder</div>
+        <div class="seg t-lavender"><div class="on">Daily</div><div>Weekdays</div><div>Custom</div></div>
+        <div class="dfield t-lavender" style="background:var(--surface)"><span data-icon="clock"></span><div style="flex:1"><div class="l">Time</div><div class="v">8:30 AM</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>CozySegmentedControl · CozySlider · CozyStepper</span><span>8 / 13</span></div>
+</section>
+
+<!-- ============ 6. CHOICES & CARDS ============ -->
+<section class="page">
+  <h2>Choice tiles &amp; cards</h2>
+  <p class="sub">Answer options for quizzes and onboarding, plus tactile containers.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px 56px">
+    <div class="col" style="gap:8px">
+      <div class="label">Choice tile states</div>
+      <div class="choice"><span class="em">🌱</span><span class="grow">Beginner<small>I am just starting</small></span></div>
+      <div class="choice sel t-blueberry"><span class="em">🌿</span><span class="grow">Intermediate</span></div>
+      <div class="choice ok t-matcha"><span class="em">🍎</span><span class="grow">Correct answer</span><span data-icon="checkc" class="st t-matcha"></span></div>
+      <div class="choice no t-berry"><span class="em">🧀</span><span class="grow">Wrong answer</span><span data-icon="xc" class="st t-berry"></span></div>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="label">Cards</div>
+      <div class="card" style="display:flex;align-items:center;gap:14px">
+        <div class="avatar t-lavender" style="width:56px;height:56px;font-size:21px">PK</div>
+        <div style="flex:1"><div style="font-weight:900;font-size:18px">Patryk</div><div style="font-weight:700;font-size:13px;color:var(--text2)">7 day streak</div></div>
+        <span class="stat t-peach"><span data-icon="flame"></span>7</span>
+      </div>
+      <div class="card tone t-sunny" style="font-weight:900;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--text)"><span data-icon="star" style="color:#E9B33C;width:24px"></span>Double XP weekend is on!</div>
+      <div class="card tone t-matcha"><div style="font-weight:900;font-size:18px;color:var(--accent)">Daily goal reached</div><div class="bar thin t-matcha" style="margin-top:10px"><i style="width:100%"></i></div></div>
+      <div class="card tone t-lavender" style="font-weight:800;font-size:16px;color:var(--accent)">Pro tip: practice before bed for better memory.</div>
+    </div>
+  </div>
+  <div class="foot"><span>CozyChoiceTile · CozyCard</span><span>9 / 13</span></div>
+</section>
+
+<!-- ============ 7. MASCOT ============ -->
+<section class="page">
+  <h2>Meet Mochi</h2>
+  <p class="sub">The built-in mascot. Drawn only with SwiftUI shapes, so it scales perfectly, follows the theme and needs no image files. Gently bobs; respects Reduce Motion.</p>
+  <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:6px">
+    <div style="text-align:center"><svg class="mochi" data-mochi="happy" data-size="190" data-tone="peach"></svg><div class="cap">happy</div></div>
+    <div style="text-align:center"><svg class="mochi" data-mochi="cheer" data-size="190" data-tone="peach"></svg><div class="cap">cheer</div></div>
+    <div style="text-align:center"><svg class="mochi" data-mochi="sad" data-size="190" data-tone="peach"></svg><div class="cap">sad</div></div>
+    <div style="text-align:center"><svg class="mochi" data-mochi="sleepy" data-size="190" data-tone="peach"></svg><div class="cap">sleepy</div></div>
+    <div style="text-align:center"><svg class="mochi" data-mochi="thinking" data-size="190" data-tone="peach"></svg><div class="cap">thinking</div></div>
+  </div>
+  <div class="label" style="margin-top:36px">Any tone</div>
+  <div class="row" style="justify-content:space-between">
+    <svg class="mochi" data-mochi="happy" data-size="110" data-tone="matcha"></svg>
+    <svg class="mochi" data-mochi="cheer" data-size="110" data-tone="blueberry"></svg>
+    <svg class="mochi" data-mochi="happy" data-size="110" data-tone="sunny"></svg>
+    <svg class="mochi" data-mochi="thinking" data-size="110" data-tone="lavender"></svg>
+    <svg class="mochi" data-mochi="happy" data-size="110" data-tone="berry"></svg>
+    <svg class="mochi" data-mochi="sleepy" data-size="110" data-tone="neutral"></svg>
+  </div>
+  <div class="foot"><span>MochiView(mood:size:tone:animated:)</span><span>10 / 13</span></div>
+</section>
+
+<!-- ============ 8. QUIZ FLOW ============ -->
+<section class="page">
+  <h2>Quiz flow</h2>
+  <p class="sub">Check → feedback → continue. Mochi celebrates or comforts, with success / error haptics.</p>
+  <div class="row" style="justify-content:space-around;align-items:flex-start">
+    <!-- A: answering -->
+    <div><div class="phone"><div class="notch"></div><div class="body">
+      <div class="top"><span data-icon="x" class="x"></span><div class="bar t-matcha" style="flex:1"><i style="width:40%"></i></div><span class="stat t-berry" style="font-size:16px"><span data-icon="heart"></span>5</span></div>
+      <h4 style="margin-top:8px">Which one is “the apple”?</h4>
+      <div class="choice" style="font-size:16px;padding:12px 14px"><span class="em" style="font-size:24px">🍎</span>The apple</div>
+      <div class="choice sel t-blueberry" style="font-size:16px;padding:12px 14px"><span class="em" style="font-size:24px">🍞</span>The bread</div>
+      <div class="choice" style="font-size:16px;padding:12px 14px"><span class="em" style="font-size:24px">🧀</span>The cheese</div>
+      <div style="flex:1"></div>
+      <div class="btn t-matcha" style="margin-bottom:12px">Check</div>
+    </div></div><div class="cap">1 · Pick an answer</div></div>
+    <!-- B: correct -->
+    <div><div class="phone"><div class="notch"></div><div class="body" style="padding-bottom:0">
+      <div class="top"><span data-icon="x" class="x"></span><div class="bar t-matcha" style="flex:1"><i style="width:60%"></i></div><span class="stat t-berry" style="font-size:16px"><span data-icon="heart"></span>5</span></div>
+      <h4 style="margin-top:8px">Which one is “the apple”?</h4>
+      <div class="choice ok t-matcha" style="font-size:16px;padding:12px 14px"><span class="em" style="font-size:24px">🍎</span><span class="grow">The apple</span><span data-icon="checkc" class="st"></span></div>
+      <div class="choice" style="font-size:16px;padding:12px 14px"><span class="em" style="font-size:24px">🍞</span>The bread</div>
+      <div class="choice" style="font-size:16px;padding:12px 14px"><span class="em" style="font-size:24px">🧀</span>The cheese</div>
+      <div style="flex:1"></div>
+      <div class="fbar t-matcha" style="margin:0 -16px"><div class="h"><svg class="mochi" data-mochi="cheer" data-size="64" data-tone="peach"></svg><div class="t">Excellent!</div></div><div class="btn t-matcha" style="margin-bottom:0">Continue</div></div>
+    </div></div><div class="cap">2 · Correct</div></div>
+    <!-- C: wrong -->
+    <div><div class="phone"><div class="notch"></div><div class="body" style="padding-bottom:0">
+      <div class="top"><span data-icon="x" class="x"></span><div class="bar t-matcha" style="flex:1"><i style="width:60%"></i></div><span class="stat t-berry" style="font-size:16px"><span data-icon="heart"></span>4</span></div>
+      <h4 style="margin-top:8px">Which one is “the apple”?</h4>
+      <div class="choice ok t-matcha" style="font-size:16px;padding:12px 14px"><span class="em" style="font-size:24px">🍎</span><span class="grow">The apple</span><span data-icon="checkc" class="st"></span></div>
+      <div class="choice no t-berry" style="font-size:16px;padding:12px 14px"><span class="em" style="font-size:24px">🍞</span><span class="grow">The bread</span><span data-icon="xc" class="st"></span></div>
+      <div class="choice" style="font-size:16px;padding:12px 14px"><span class="em" style="font-size:24px">🧀</span>The cheese</div>
+      <div style="flex:1"></div>
+      <div class="fbar t-berry" style="margin:0 -16px"><div class="h"><svg class="mochi" data-mochi="sad" data-size="64" data-tone="peach"></svg><div><div class="t">Not quite</div><div class="m">Answer: The apple</div></div></div><div class="btn t-berry" style="margin-bottom:0">Got it</div></div>
+    </div></div><div class="cap">3 · Not quite</div></div>
+  </div>
+  <div class="foot"><span>CozyChoiceTile · CozyFeedbackBar · CozyProgressBar</span><span>11 / 13</span></div>
+</section>
+
+<!-- ============ 9. PATH / CELEBRATION ============ -->
+<section class="page">
+  <h2>Learning path, tab bar &amp; celebration</h2>
+  <p class="sub">The classic gamified map, a bottom tab bar, a toast, and a reward screen with confetti.</p>
+  <div class="row" style="justify-content:space-around;align-items:flex-start">
+    <!-- path phone -->
+    <div><div class="phone"><div class="notch"></div><div class="body" style="padding:44px 0 0;gap:6px">
+      <div class="row" style="justify-content:space-around;padding:0 16px 6px;border-bottom:2px solid var(--border);gap:0;flex-wrap:nowrap">
+        <span class="stat t-peach" style="font-size:17px"><span data-icon="flame"></span>12</span>
+        <span class="stat t-berry" style="font-size:17px"><span data-icon="heart"></span>5</span>
+        <span class="stat t-blueberry" style="font-size:17px"><span data-icon="diamond"></span>340</span></div>
+      <div class="pathcol" style="flex:1;gap:20px;padding-top:14px">
+        <div class="node t-sunny"><span data-icon="check" class="i"></span></div>
+        <div style="position:relative;left:44px"><div class="node t-matcha">
+          <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#EADFCF" stroke-width="8"/><circle cx="50" cy="50" r="45" fill="none" stroke="#FFD56A" stroke-width="8" stroke-linecap="round" stroke-dasharray="170 283"/></svg>
+          <span data-icon="book" class="i"></span></div></div>
+        <div style="position:relative;left:66px"><div class="node t-blueberry"><span data-icon="headphones" class="i"></span></div></div>
+        <div style="position:relative;left:44px"><div class="node locked"><span data-icon="lock" class="i"></span></div></div>
+      </div>
+      <div class="tabbar"><div class="tab"><div class="ic on t-matcha"><span data-icon="home"></span></div></div><div class="tab"><div class="ic"><span data-icon="shield"></span></div></div><div class="tab"><div class="ic"><span data-icon="bag"></span></div></div><div class="tab"><div class="ic"><span data-icon="person"></span></div></div></div>
+    </div></div><div class="cap">Lesson path + tab bar</div></div>
+
+    <!-- celebration phone -->
+    <div><div class="phone"><div class="notch"></div><div class="body confetti" style="align-items:center;text-align:center;gap:10px;position:relative" id="celebrate">
+      <div style="flex:.35"></div>
+      <svg class="mochi" data-mochi="cheer" data-size="170" data-tone="peach"></svg>
+      <div style="font-size:30px;font-weight:900;line-height:1.05">Lesson complete!</div>
+      <div style="font-weight:700;color:var(--text2);font-size:15px">You are on a roll.</div>
+      <div class="row" style="gap:8px;flex-wrap:nowrap;margin-top:6px;width:100%">
+        <div style="flex:1;border:2px solid #FFD56A;border-radius:16px;overflow:hidden" class="t-sunny"><div style="background:var(--face);color:var(--ink);font-size:10px;font-weight:900;padding:5px 0">TOTAL XP</div><div style="background:var(--surface);padding:12px 0;font-weight:900;color:var(--accent);font-size:17px">⚡ +25</div></div>
+        <div style="flex:1;border:2px solid #7BCB8F;border-radius:16px;overflow:hidden" class="t-matcha"><div style="background:var(--face);color:var(--ink);font-size:10px;font-weight:900;padding:5px 0">AMAZING</div><div style="background:var(--surface);padding:12px 0;font-weight:900;color:var(--accent);font-size:17px">🎯 92%</div></div>
+        <div style="flex:1;border:2px solid #FFAE86;border-radius:16px;overflow:hidden" class="t-peach"><div style="background:var(--face);color:var(--ink);font-size:10px;font-weight:900;padding:5px 0">STREAK</div><div style="background:var(--surface);padding:12px 0;font-weight:900;color:var(--accent);font-size:17px">🔥 7</div></div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="btn t-matcha" style="width:100%;margin-bottom:12px">Continue</div>
+    </div></div><div class="cap">Celebration screen</div></div>
+
+    <!-- misc column -->
+    <div style="width:330px" class="col" >
+      <div class="label">Toast</div>
+      <div class="toast t-matcha"><span data-icon="checkc"></span>Saved! Nice work.</div>
+      <div class="toast t-peach"><span data-icon="bolt"></span>Streak extended!</div>
+      <div class="label" style="margin-top:14px">Tab bar</div>
+      <div class="tabbar" style="border-radius:20px;border:2px solid var(--border)">
+        <div class="tab"><div class="ic on t-matcha"><span data-icon="home"></span></div></div>
+        <div class="tab"><div class="ic on t-lavender" style="display:none"></div><div class="ic"><span data-icon="shield"></span></div></div>
+        <div class="tab"><div class="ic"><span data-icon="bag"></span></div></div>
+        <div class="tab"><div class="ic"><span data-icon="person"></span></div></div></div>
+      <div class="label" style="margin-top:14px">Empty state</div>
+      <div class="card" style="text-align:center;padding:12px 16px 16px"><svg class="mochi" data-mochi="sleepy" data-size="104" data-tone="peach" style="margin:0 auto"></svg>
+        <div style="font-weight:900;font-size:18px;margin-top:6px">Nothing here yet</div>
+        <div style="font-weight:700;font-size:13px;color:var(--text2);margin:4px 0 10px">Mochi is napping. Add your first item.</div>
+        <div class="btn sm fit t-matcha" style="margin:0 auto">Add item</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>CozyLessonPath · CozyTabBar · .cozyToast · CozyCelebrationView · CozyConfetti · CozyEmptyState</span><span>12 / 13</span></div>
+</section>
+
+<!-- ============ 10. DARK MODE ============ -->
+<section class="page dark">
+  <h2>Dark mode</h2>
+  <p class="sub">Every color adapts automatically. Faces stay bright; backgrounds and tints turn plum.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:34px 40px">
+    <div class="col" style="gap:10px">
+      <div class="label">Buttons</div>
+      <div class="btn t-matcha">Continue</div>
+      <div class="btn outline t-blueberry">Maybe later</div>
+      <div class="btn disabled">Disabled</div>
+      <div class="row"><span class="stat t-peach"><span data-icon="flame"></span>12</span><span class="stat t-berry"><span data-icon="heart"></span>5</span><span class="stat t-blueberry"><span data-icon="diamond"></span>340</span></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="label">Choices</div>
+      <div class="choice"><span class="em">🌱</span>Beginner</div>
+      <div class="choice sel t-blueberry"><span class="em">🌿</span>Intermediate</div>
+      <div class="choice ok t-matcha"><span class="em">🍎</span><span class="grow">Correct</span><span data-icon="checkc" class="st"></span></div>
+      <div class="choice no t-berry"><span class="em">🧀</span><span class="grow">Wrong</span><span data-icon="xc" class="st"></span></div>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="label">Inputs &amp; cards</div>
+      <div class="field focus"><span data-icon="person"></span>Patryk<span class="caret"></span></div>
+      <div class="trow">Daily reminders <div class="toggle on t-matcha"></div></div>
+      <div class="card tone t-sunny" style="font-weight:900;color:var(--text)">Double XP weekend!</div>
+      <div class="bar t-matcha"><i style="width:64%"></i></div>
+      <div class="row" style="gap:8px"><span class="chip on t-lavender">Pro</span><span class="chip">Free</span></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:24px;gap:40px;align-items:center">
+    <svg class="mochi" data-mochi="happy" data-size="130" data-tone="peach"></svg>
+    <svg class="mochi" data-mochi="cheer" data-size="130" data-tone="matcha"></svg>
+    <svg class="mochi" data-mochi="sleepy" data-size="130" data-tone="lavender"></svg>
+    <div class="fbar t-matcha" style="flex:1;border-radius:20px;border:2px solid var(--face)"><div class="h" style="margin-bottom:0"><div class="t">Excellent!</div><div style="flex:1"></div><div class="btn sm fit t-matcha" style="margin-bottom:3px">Continue</div></div></div>
+  </div>
+  <div class="foot"><span>Colors use Color(light:dark:) — no extra code needed</span><span>13 / 13</span></div>
+</section>
+
+<script>
+/* ---------- icons ---------- */
+const ICONS = {
+  flame:'<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="currentColor"/>',
+  heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/>',
+  diamond:'<path d="M12 2.5 21 10l-9 11.5L3 10z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  star:'<path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  checkc:'<circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  xc:'<circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  lock:'<path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" fill="currentColor"/>',
+  home:'<path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  bag:'<path d="M5 8h14l1 13H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2"/>',
+  person:'<circle cx="12" cy="7.5" r="4.5" fill="currentColor"/><path d="M3 21c0-4.5 4-7 9-7s9 2.5 9 7z" fill="currentColor"/>',
+  book:'<path d="M3 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-1H3zM21 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-1h7z" fill="currentColor"/>',
+  headphones:'<path d="M4 16v-4a8 8 0 0 1 16 0v4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="2.5" y="14" width="5" height="8" rx="2" fill="currentColor"/><rect x="16.5" y="14" width="5" height="8" rx="2" fill="currentColor"/>',
+  chevl:'<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  chevr:'<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  chevu:'<path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  chevd:'<path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  minus:'<path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>',
+  plus:'<path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3" fill="currentColor"/><rect x="3" y="5" width="18" height="5" rx="2" fill="currentColor" opacity=".6"/><rect x="7" y="2" width="2.5" height="5" rx="1.2" fill="currentColor"/><rect x="14.5" y="2" width="2.5" height="5" rx="1.2" fill="currentColor"/><circle cx="8.5" cy="14" r="1.4" fill="#fff"/><circle cx="12" cy="14" r="1.4" fill="#fff"/><circle cx="15.5" cy="14" r="1.4" fill="#fff"/><circle cx="8.5" cy="17.7" r="1.4" fill="#fff"/><circle cx="12" cy="17.7" r="1.4" fill="#fff"/>',
+  clock:'<circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M12 6.5V12l3.8 2.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  alert:'<circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M12 6.5v7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.5" fill="#fff"/>'
+};
+document.querySelectorAll('[data-icon]').forEach(el=>{
+  const k=el.dataset.icon;
+  el.innerHTML=`<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block">${ICONS[k]||''}</svg>`;
+  if(!el.style.width && !el.classList.contains('i') && !el.classList.contains('x') && !el.classList.contains('st')){}
+});
+// give bare icon wrappers a size
+document.querySelectorAll('[data-icon]').forEach(el=>{
+  const p=el.parentElement;
+  if(el.classList.contains('i')||el.classList.contains('x')||el.classList.contains('st')) return;
+  if(!el.style.width){
+    let s=20;
+    if(p.classList.contains('stat')) s=24;
+    else if(p.classList.contains('btn')) s=20;
+    else if(p.classList.contains('chip')) s=15;
+    else if(p.classList.contains('field')) s=20;
+    else if(p.classList.contains('ic')) s=25;
+    else if(p.classList.contains('toast')) s=21;
+    else if(p.classList.contains('errmsg')) s=16;
+    el.style.width=s+'px'; el.style.height=s+'px';
+  }
+});
+document.querySelectorAll('.stat [data-icon]').forEach(el=>el.style.color='var(--face)');
+document.querySelectorAll('.choice .st').forEach(el=>{el.style.width='26px';el.style.height='26px'});
+document.querySelectorAll('.node .i').forEach(el=>{el.style.width='32px';el.style.height='32px'});
+document.querySelectorAll('.phone .x').forEach(el=>{el.style.width='22px';el.style.height='22px'});
+
+/* ---------- swatches ---------- */
+const tones=[['matcha','Matcha'],['blueberry','Blueberry'],['peach','Peach'],['sunny','Sunny'],['berry','Berry'],['lavender','Lavender'],['neutral','Neutral']];
+const sw=document.getElementById('swatches');
+tones.forEach(([k,n])=>{
+  const d=document.createElement('div'); d.className='sw t-'+k;
+  d.innerHTML=`<div class="top">${n}</div><div class="bot"><span><b style="background:var(--face)"></b>face</span><span><b style="background:var(--depth)"></b>depth</span><span><b style="background:var(--soft)"></b>soft</span></div>`;
+  sw.appendChild(d);
+});
+const bg=document.createElement('div'); bg.className='sw';
+bg.innerHTML=`<div class="top" style="background:var(--bg);color:var(--text);box-shadow:inset 0 -6px 0 var(--border)">Cream bg</div><div class="bot"><span><b style="background:var(--surface)"></b>surface</span><span><b style="background:var(--border)"></b>border</span><span><b style="background:var(--text)"></b>text</span></div>`;
+sw.appendChild(bg);
+
+/* ---------- Mochi (same geometry as MochiView.swift) ---------- */
+const TONES={matcha:['#7BCB8F','#56A56B'],blueberry:['#86AEF5','#5F88D6'],peach:['#FFAE86','#E98B60'],sunny:['#FFD56A','#E9B33C'],berry:['#F47C95','#D25873'],lavender:['#BBA6F0','#9983D3'],neutral:['#E6D9C6','#CFC0A8']};
+function mochi(mood,tone){
+  const [face,depth]=TONES[tone]||TONES.peach; const ink='#3B2F40', mouth='#5B2A3C', earIn='#FFC9D2', berry='#F47C95';
+  const cheer=mood==='cheer';
+  const ear=(x)=>`<circle cx="${x}" cy="21.2" r="13.5" fill="${depth}"/><circle cx="${x}" cy="20" r="13.5" fill="${face}"/><circle cx="${x}" cy="21.5" r="6.5" fill="${earIn}"/>`;
+  const arm=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-7.5" y="-15" width="15" height="30" rx="7.5" fill="${face}" stroke="${depth}" stroke-width="1.2"/></g>`;
+  const aA=cheer?-28:14, aI=cheer?9:10, aY=cheer?46:66;
+  const arc=(cx,cy,w,h,up,sw)=>{const x0=cx-w/2,x1=cx+w/2,y0=cy-h/2,y1=cy+h/2;
+    return up?`<path d="M${x0} ${y1} Q${cx} ${y0-h} ${x1} ${y1}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="round"/>`
+             :`<path d="M${x0} ${y0} Q${cx} ${y1+h} ${x1} ${y0}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="round"/>`;};
+  const eye=(x)=>{
+    if(mood==='cheer') return arc(x,47,11,3.5,true,3.5);
+    if(mood==='sleepy') return arc(x,47,11,3,false,3.2);
+    const dx=mood==='thinking'?2:0, dy=mood==='thinking'?-2:0;
+    return `<g transform="translate(${x+dx} ${47+dy})"><ellipse rx="4.75" ry="6.25" fill="${ink}"/><circle cx="-1.2" cy="-3" r="2" fill="#fff"/></g>`;};
+  let mth='';
+  if(mood==='happy') mth=arc(50,60,15,4,false,3);
+  if(mood==='cheer') mth=`<clipPath id="mc${Math.random().toString(36).slice(2)}"></clipPath><path d="M41 55.75 L59 55.75 Q50 72.75 41 55.75 Z" fill="${mouth}"/><ellipse cx="50" cy="62" rx="4.5" ry="2.5" fill="${berry}" clip-path="none" opacity=".9"/>`;
+  if(mood==='sad') mth=arc(50,61.5,11,3,true,3);
+  if(mood==='sleepy') mth=`<ellipse cx="50" cy="60" rx="2.5" ry="3" fill="${mouth}"/>`;
+  if(mood==='thinking') mth=`<rect x="47.8" y="58.7" width="8.5" height="2.5" rx="1.25" fill="${ink}" transform="rotate(-8 52 60)"/>`;
+  const brows=mood==='sad'?`<rect x="31" y="35.9" width="10" height="2.2" rx="1.1" fill="${ink}" transform="rotate(-18 36 37)"/><rect x="59" y="35.9" width="10" height="2.2" rx="1.1" fill="${ink}" transform="rotate(18 64 37)"/>`:'';
+  let extra='';
+  if(mood==='sleepy') extra=`<text x="84" y="17" font-family="Nunito" font-weight="900" font-size="16" fill="#86AEF5" text-anchor="middle">z</text><text x="95" y="7" font-family="Nunito" font-weight="900" font-size="11" fill="#86AEF5" text-anchor="middle">z</text>`;
+  if(mood==='thinking') extra=`<circle cx="86" cy="26" r="2.5" fill="#EADFCF"/><circle cx="91" cy="15" r="4" fill="#EADFCF"/>`;
+  return `<ellipse cx="50" cy="95" rx="31" ry="3.5" fill="#000" opacity=".08"/>
+    ${ear(24)}${ear(76)}${arm(aI,aY,aA)}${arm(100-aI,aY,-aA)}
+    <ellipse cx="50" cy="60" rx="43" ry="40" fill="${depth}"/><ellipse cx="50" cy="56" rx="43" ry="40" fill="${face}"/>
+    <ellipse cx="50" cy="74" rx="25" ry="16" fill="#fff" opacity=".45"/>
+    <ellipse cx="28" cy="30" rx="10" ry="4.5" fill="#fff" opacity=".28" transform="rotate(-22 28 30)"/>
+    <circle cx="25" cy="60" r="6" fill="${berry}" opacity=".45"/><circle cx="75" cy="60" r="6" fill="${berry}" opacity=".45"/>
+    ${eye(36)}${eye(64)}${brows}${mth}${extra}`;
+}
+document.querySelectorAll('svg.mochi').forEach(el=>{
+  const s=+el.dataset.size; el.setAttribute('viewBox','0 0 100 100'); el.setAttribute('width',s); el.setAttribute('height',s);
+  el.innerHTML=mochi(el.dataset.mochi,el.dataset.tone);
+});
+
+/* ---------- confetti on celebration phone ---------- */
+(function(){
+  const host=document.getElementById('celebrate'); if(!host) return;
+  const cols=['#7BCB8F','#86AEF5','#FFAE86','#FFD56A','#F47C95','#BBA6F0'];
+  let seed=7; const r=()=> (seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<46;i++){
+    const d=document.createElement('i'); const w=5+r()*5,h=9+r()*7;
+    d.style.cssText=`left:${r()*100}%;top:${2+r()*36}%;width:${w}px;height:${h}px;background:${cols[i%6]};transform:rotate(${r()*360}deg);opacity:${.55+r()*.45}`;
+    host.appendChild(d);
+  }
+})();
+
+/* ---------- palette page ---------- */
+const SW=[{"family": "Rose", "colors": [{"name": "Rose Mist", "hex": "#FAD1D8"}, {"name": "Rose Milk", "hex": "#F7BBC5"}, {"name": "Rose Cotton", "hex": "#F3A5B2"}, {"name": "Rose Candy", "hex": "#EE90A0"}, {"name": "Rose Bloom", "hex": "#EA7B8E"}, {"name": "Rose Pop", "hex": "#E4677C"}]}, {"family": "Coral", "colors": [{"name": "Coral Mist", "hex": "#FAD8D1"}, {"name": "Coral Milk", "hex": "#F7C5BB"}, {"name": "Coral Cotton", "hex": "#F3B2A5"}, {"name": "Coral Candy", "hex": "#EEA090"}, {"name": "Coral Bloom", "hex": "#EA8E7B"}, {"name": "Coral Pop", "hex": "#E47C67"}]}, {"family": "Peach", "colors": [{"name": "Peach Mist", "hex": "#FAE1D1"}, {"name": "Peach Milk", "hex": "#F7D3BB"}, {"name": "Peach Cotton", "hex": "#F3C4A5"}, {"name": "Peach Candy", "hex": "#EEB690"}, {"name": "Peach Bloom", "hex": "#EAA77B"}, {"name": "Peach Pop", "hex": "#E49967"}]}, {"family": "Apricot", "colors": [{"name": "Apricot Mist", "hex": "#FAEAD1"}, {"name": "Apricot Milk", "hex": "#F7DFBB"}, {"name": "Apricot Cotton", "hex": "#F3D4A5"}, {"name": "Apricot Candy", "hex": "#EEC990"}, {"name": "Apricot Bloom", "hex": "#EABE7B"}, {"name": "Apricot Pop", "hex": "#E4B267"}]}, {"family": "Butter", "colors": [{"name": "Butter Mist", "hex": "#FAF2D1"}, {"name": "Butter Milk", "hex": "#F7EBBB"}, {"name": "Butter Cotton", "hex": "#F3E3A5"}, {"name": "Butter Candy", "hex": "#EEDC90"}, {"name": "Butter Bloom", "hex": "#EAD47B"}, {"name": "Butter Pop", "hex": "#E4CB67"}]}, {"family": "Lime", "colors": [{"name": "Lime Mist", "hex": "#EFFAD1"}, {"name": "Lime Milk", "hex": "#E7F7BB"}, {"name": "Lime Cotton", "hex": "#DEF3A5"}, {"name": "Lime Candy", "hex": "#D5EE90"}, {"name": "Lime Bloom", "hex": "#CCEA7B"}, {"name": "Lime Pop", "hex": "#C3E467"}]}, {"family": "Matcha", "colors": [{"name": "Matcha Mist", "hex": "#D1FAD4"}, {"name": "Matcha Milk", "hex": "#BBF7C0"}, {"name": "Matcha Cotton", "hex": "#A5F3AC"}, {"name": "Matcha Candy", "hex": "#90EE98"}, {"name": "Matcha Bloom", "hex": "#7BEA85"}, {"name": "Matcha Pop", "hex": "#67E472"}]}, {"family": "Mint", "colors": [{"name": "Mint Mist", "hex": "#D1FAE9"}, {"name": "Mint Milk", "hex": "#BBF7DE"}, {"name": "Mint Cotton", "hex": "#A5F3D2"}, {"name": "Mint Candy", "hex": "#90EEC7"}, {"name": "Mint Bloom", "hex": "#7BEABC"}, {"name": "Mint Pop", "hex": "#67E4B0"}]}, {"family": "Aqua", "colors": [{"name": "Aqua Mist", "hex": "#D1F9FA"}, {"name": "Aqua Milk", "hex": "#BBF5F7"}, {"name": "Aqua Cotton", "hex": "#A5F0F3"}, {"name": "Aqua Candy", "hex": "#90EBEE"}, {"name": "Aqua Bloom", "hex": "#7BE6EA"}, {"name": "Aqua Pop", "hex": "#67E0E4"}]}, {"family": "Sky", "colors": [{"name": "Sky Mist", "hex": "#D1E9FA"}, {"name": "Sky Milk", "hex": "#BBDEF7"}, {"name": "Sky Cotton", "hex": "#A5D2F3"}, {"name": "Sky Candy", "hex": "#90C7EE"}, {"name": "Sky Bloom", "hex": "#7BBCEA"}, {"name": "Sky Pop", "hex": "#67B0E4"}]}, {"family": "Periwinkle", "colors": [{"name": "Periwinkle Mist", "hex": "#D1D8FA"}, {"name": "Periwinkle Milk", "hex": "#BBC5F7"}, {"name": "Periwinkle Cotton", "hex": "#A5B2F3"}, {"name": "Periwinkle Candy", "hex": "#90A0EE"}, {"name": "Periwinkle Bloom", "hex": "#7B8EEA"}, {"name": "Periwinkle Pop", "hex": "#677CE4"}]}, {"family": "Lavender", "colors": [{"name": "Lavender Mist", "hex": "#E0D1FA"}, {"name": "Lavender Milk", "hex": "#D1BBF7"}, {"name": "Lavender Cotton", "hex": "#C2A5F3"}, {"name": "Lavender Candy", "hex": "#B390EE"}, {"name": "Lavender Bloom", "hex": "#A47BEA"}, {"name": "Lavender Pop", "hex": "#9567E4"}]}, {"family": "Orchid", "colors": [{"name": "Orchid Mist", "hex": "#F3D1FA"}, {"name": "Orchid Milk", "hex": "#EDBBF7"}, {"name": "Orchid Cotton", "hex": "#E6A5F3"}, {"name": "Orchid Candy", "hex": "#DF90EE"}, {"name": "Orchid Bloom", "hex": "#D77BEA"}, {"name": "Orchid Pop", "hex": "#CF67E4"}]}, {"family": "Bubblegum", "colors": [{"name": "Bubblegum Mist", "hex": "#FAD1EA"}, {"name": "Bubblegum Milk", "hex": "#F7BBDF"}, {"name": "Bubblegum Cotton", "hex": "#F3A5D4"}, {"name": "Bubblegum Candy", "hex": "#EE90C9"}, {"name": "Bubblegum Bloom", "hex": "#EA7BBE"}, {"name": "Bubblegum Pop", "hex": "#E467B2"}]}, {"family": "Neutrals", "colors": [{"name": "Cloud", "hex": "#F4F1EC"}, {"name": "Oat", "hex": "#EADFCF"}, {"name": "Sand", "hex": "#DCCBB0"}, {"name": "Mocha Milk", "hex": "#CDB59B"}, {"name": "Fog", "hex": "#DCE1E6"}, {"name": "Mist Gray", "hex": "#C5CCD6"}, {"name": "Lilac Gray", "hex": "#CFC6DA"}, {"name": "Slate Milk", "hex": "#B5BDCB"}]}];
+function hsl(hex){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2;let h=0,s=0;
+  if(d>0){s=d/(1-Math.abs(2*l-1));if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h/=6;if(h<0)h+=1;}return{h,s,l};}
+function tohex({h,s,l}){const c=(1-Math.abs(2*l-1))*s,hp=h*6,x=c*(1-Math.abs(hp%2-1));let r=0,g=0,b=0;
+  if(hp<1)[r,g,b]=[c,x,0];else if(hp<2)[r,g,b]=[x,c,0];else if(hp<3)[r,g,b]=[0,c,x];else if(hp<4)[r,g,b]=[0,x,c];else if(hp<5)[r,g,b]=[x,0,c];else[r,g,b]=[c,0,x];
+  const m=l-c/2,B=v=>Math.round(Math.min(Math.max((v+m)*255,0),255)).toString(16).padStart(2,'0');return '#'+B(r)+B(g)+B(b);}
+const W=(c,o)=>({...c,...o});
+function derive(hex){const c=hsl(hex);
+  return{face:hex,depth:tohex(W(c,{s:Math.min(c.s+.05,1),l:Math.max(c.l-.15,.2)})),soft:tohex(W(c,{s:Math.min(c.s,.9),l:.94})),
+    ink:tohex(W(c,{s:Math.min(c.s,.55),l:.13})),accent:tohex(W(c,{s:c.s*.8,l:.36}))};}
+function applyTone(el,hex){const d=derive(hex);el.style.setProperty('--face',d.face);el.style.setProperty('--depth',d.depth);el.style.setProperty('--soft',d.soft);el.style.setProperty('--ink',d.ink);el.style.setProperty('--accent',d.accent);}
+(function(){
+  const host=document.getElementById('palette'); if(!host) return;
+  SW.forEach(f=>{
+    const d=document.createElement('div'); d.className='fam';
+    d.innerHTML=`<div class="nm">${f.family.toUpperCase()}</div><div class="dots"></div>`;
+    const dots=d.querySelector('.dots');
+    f.colors.forEach(c=>{const x=derive(c.hex);const e=document.createElement('div');e.className='dot';e.title=c.name;
+      e.style.background=x.face;e.style.boxShadow='0 3px 0 '+x.depth;
+      if(c.name==='Bubblegum Candy'){e.classList.add('sel');e.innerHTML=`<svg viewBox="0 0 24 24" style="color:${x.ink}">${ICONS.check}</svg>`;}
+      dots.appendChild(e);});
+    host.appendChild(d);
+  });
+  const sel=SW.flatMap(f=>f.colors).find(c=>c.name==='Bubblegum Candy');
+  ['demoCard','demoAv','demoBtn'].forEach(id=>applyTone(document.getElementById(id),sel.hex));
+  document.querySelectorAll('#demoCard .chip,#demoCard .bar').forEach(e=>applyTone(e,sel.hex));
+  document.querySelectorAll('#demoCard [data-icon]').forEach(el=>{el.innerHTML=`<svg viewBox="0 0 24 24" style="width:100%;height:100%">${ICONS[el.dataset.icon]}</svg>`;el.style.width='15px';el.style.height='15px';});
+})();
+/* ---------- calendar grid: Dec 2026, week starts Monday ---------- */
+(function(){
+  const g=document.getElementById('calg'); if(!g) return;
+  g.innerHTML='<span></span>'; // Dec 1 2026 is a Tuesday
+  for(let d=1;d<=31;d++){const s=document.createElement('span');s.textContent=d;
+    if(d<=3)s.className='off'; if(d===17)s.className='today'; if(d===24)s.className='sel'; g.appendChild(s);}
+})();
+</script>
+</body>
+</html>
