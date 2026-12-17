@@ -66,6 +66,7 @@ struct WelcomeView: View {
 | Selection | `CozyCheckbox`, `CozyRadioGroup`, `CozySearchBar`, `CozyPageDots` |
 | Overlays | `.cozyDialog`, `.cozyBottomSheet`, `CozyOnboardingPager`, `CozySpeechBubble`, `CozyMochiSays` |
 | Achievements | `CozyStreakWeek`, `CozyAchievementBadge` |
+| Gamification | `CozyLevelBar`, `CozyFloatingText`, `CozyDailyGoalRing`, `CozyLeaderboardRow`, `CozyRewardChest`, `CozyHeartsView`, `CozyCountdown`, `CozyTimerRing` |
 | Progress and game | `CozyProgressBar`, `CozyProgressRing`, `CozyStatPill` (streak, hearts, gems, XP), `CozyLessonPath` |
 | Feedback | `CozyFeedbackBar`, `.cozyToast`, `CozyConfetti`, `CozyEmptyState`, `CozyCelebrationView` |
 | Motion | `CozyMotion`, `.cozyAppear`, `.cozyShake`, `.cozyPop`, `.cozyPulse`, `.cozyFloat`, `.cozyShimmer`, `CozySparkleBurst`, `CozyLoader`, `CozySkeleton` |

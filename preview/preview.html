@@ -239,6 +239,30 @@ svg.mochi{display:block;overflow:visible}
 .dlg h4{font-size:23px;margin-top:2px}.dlg p{font-weight:700;font-size:14px;color:var(--text2);margin:4px 0 12px}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--surface);border:2px solid var(--border);border-bottom:none;border-radius:28px 28px 0 0;padding:10px 18px 14px}
 .sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--border);margin:0 auto 12px}
+
+/* ---------- batch 2 ---------- */
+.lvl{display:flex;align-items:center;gap:14px}
+.lvl .bdg{width:56px;height:56px;border-radius:50%;background:var(--face);box-shadow:0 4px 0 var(--depth);margin-bottom:4px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:var(--ink);position:relative}
+.lvl .bdg::after{content:"";position:absolute;inset:5px;border-radius:50%;border:3px solid rgba(255,255,255,.35)}
+.lvl .mid{flex:1}.lvl .row2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.lvl .row2 b{font-size:18px;font-weight:800}.lvl .row2 span{font-size:13px;font-weight:700;color:var(--text2)}
+.floatxp{position:absolute;right:30px;top:-34px;font-weight:900;font-size:22px;color:var(--accent);opacity:.9}
+.ringbox{position:relative;display:flex;align-items:center;justify-content:center}
+.ringbox .mid{position:absolute;text-align:center}
+.lb .row{display:flex;align-items:center;gap:12px;padding:12px 16px;position:relative;flex-wrap:nowrap}
+.lb .rk{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;margin-bottom:3px;flex:none}
+.lb .rk.plain{color:var(--text2);margin-bottom:0}
+.lb .nm{flex:1;font-weight:800;font-size:17px}
+.lb .xp{display:flex;align-items:center;gap:4px;font-weight:900;font-size:17px}
+.lb .xp svg{width:17px;height:17px;color:#FFD56A}
+.lb .tr{font-weight:900;font-size:14px}
+.lb .me{background:#E5EEFF}.lb .me::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#86AEF5}
+.lb .me .nm{color:#3F6FCB}
+.cdt{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cdt .big{width:70px;height:60px;border-radius:16px;background:var(--soft);border:2px solid var(--face);box-shadow:0 4px 0 var(--depth);margin-bottom:4px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.cdt small{font-size:12px;font-weight:900;letter-spacing:.5px;color:var(--text2)}
+.cdcol{display:flex;gap:8px;align-items:flex-start}.cdcol .sep{font-size:32px;font-weight:900;color:var(--text2);height:60px;display:flex;align-items:center}
+.urg .big{transform:scale(1.07)}
 .rbtn [data-icon]{width:16px;height:16px}
 .stp .b [data-icon]{width:18px;height:18px}
 .dfield>[data-icon]:first-child{width:20px;height:20px}
@@ -291,7 +315,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozyPalette · CozyFont · CozySpacing · CozyRadius</span><span>2 / 16</span></div>
+  <div class="foot"><span>CozyPalette · CozyFont · CozySpacing · CozyRadius</span><span>2 / 18</span></div>
 </section>
 
 <!-- ============ 3. BUTTONS ============ -->
@@ -329,7 +353,7 @@ svg.mochi{display:block;overflow:visible}
     <div style="flex:1"><div style="font-weight:900;font-size:20px">Ready for today's lesson?</div><div style="font-weight:700;font-size:14px;color:var(--text2)">5 minutes keeps your streak alive.</div></div>
     <div class="btn sm fit outline t-blueberry">Not now</div><div class="btn md fit t-matcha">Start</div>
   </div>
-  <div class="foot"><span>CozyButton · CozyButtonStyle · CozyOutlineButtonStyle</span><span>3 / 16</span></div>
+  <div class="foot"><span>CozyButton · CozyButtonStyle · CozyOutlineButtonStyle</span><span>3 / 18</span></div>
 </section>
 
 <!-- ============ 4. GAME UI ============ -->
@@ -384,7 +408,7 @@ svg.mochi{display:block;overflow:visible}
     <span class="stat t-berry"><span data-icon="heart"></span>5</span>
     <span class="stat t-blueberry"><span data-icon="diamond"></span>340</span>
   </div>
-  <div class="foot"><span>CozyStatPill · CozyProgressBar · CozyProgressRing · CozyChip · CozyAvatar</span><span>4 / 16</span></div>
+  <div class="foot"><span>CozyStatPill · CozyProgressBar · CozyProgressRing · CozyChip · CozyAvatar</span><span>4 / 18</span></div>
 </section>
 
 <!-- ============ 5. INPUTS ============ -->
@@ -408,7 +432,7 @@ svg.mochi{display:block;overflow:visible}
       <div class="row" style="gap:10px"><span class="chip on t-peach">Beginner</span><span class="chip">Intermediate</span><span class="chip">Advanced</span></div>
     </div>
   </div>
-  <div class="foot"><span>CozyTextField · CozyToggleStyle</span><span>5 / 16</span></div>
+  <div class="foot"><span>CozyTextField · CozyToggleStyle</span><span>5 / 18</span></div>
 </section>
 
 
@@ -427,7 +451,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozySwatches.all · CozySwatchPicker · CozyTone.swatch(_:) · CozyTone.custom(hex:)</span><span>6 / 16</span></div>
+  <div class="foot"><span>CozySwatches.all · CozySwatchPicker · CozyTone.swatch(_:) · CozyTone.custom(hex:)</span><span>6 / 18</span></div>
 </section>
 
 <!-- ============ DATE & TIME ============ -->
@@ -466,7 +490,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozyCalendar · CozyTimePicker · CozyDateTimePicker(components:) · CozyDateField</span><span>7 / 16</span></div>
+  <div class="foot"><span>CozyCalendar · CozyTimePicker · CozyDateTimePicker(components:) · CozyDateField</span><span>7 / 18</span></div>
 </section>
 
 <!-- ============ MORE CONTROLS ============ -->
@@ -498,7 +522,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozySegmentedControl · CozySlider · CozyStepper</span><span>8 / 16</span></div>
+  <div class="foot"><span>CozySegmentedControl · CozySlider · CozyStepper</span><span>8 / 18</span></div>
 </section>
 
 
@@ -532,7 +556,7 @@ svg.mochi{display:block;overflow:visible}
       <div class="says t-lavender"><svg class="mochi" data-mochi="thinking" data-size="92" data-tone="peach"></svg><div class="bubble tone l" style="margin-left:10px">Tip: tap a word to hear it.</div></div>
     </div>
   </div>
-  <div class="foot"><span>CozyNavigationBar · CozyIconButton · CozyListSection · CozyListRow · CozySearchBar · CozySpeechBubble · CozyMochiSays</span><span>9 / 16</span></div>
+  <div class="foot"><span>CozyNavigationBar · CozyIconButton · CozyListSection · CozyListRow · CozySearchBar · CozySpeechBubble · CozyMochiSays</span><span>9 / 18</span></div>
 </section>
 
 <!-- ============ SELECTION / ACHIEVEMENTS ============ -->
@@ -571,7 +595,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozyCheckbox · CozyRadioGroup · CozyPageDots · CozyStreakWeek · CozyAchievementBadge</span><span>10 / 16</span></div>
+  <div class="foot"><span>CozyCheckbox · CozyRadioGroup · CozyPageDots · CozyStreakWeek · CozyAchievementBadge</span><span>10 / 18</span></div>
 </section>
 
 <!-- ============ OVERLAYS ============ -->
@@ -611,7 +635,64 @@ svg.mochi{display:block;overflow:visible}
         <div class="btn t-peach" style="width:100%;margin-bottom:12px;margin-top:6px">Continue</div>
     </div></div><div class="cap">CozyOnboardingPager</div></div>
   </div>
-  <div class="foot"><span>.cozyDialog · .cozyBottomSheet · CozyOnboardingPager</span><span>11 / 16</span></div>
+  <div class="foot"><span>.cozyDialog · .cozyBottomSheet · CozyOnboardingPager</span><span>11 / 18</span></div>
+</section>
+
+
+<!-- ============ BATCH 2 A ============ -->
+<section class="page">
+  <h2>Level, daily goal &amp; leaderboard</h2>
+  <p class="sub">The progress loop: earn XP, level up, hit the daily goal, climb the ranking.</p>
+  <div class="grid" style="grid-template-columns:1fr 1.05fr;gap:30px 52px;align-items:start">
+    <div class="col" style="gap:20px">
+      <div class="label" style="margin-bottom:0">CozyLevelBar · CozyFloatingText</div>
+      <div class="card t-sunny" style="position:relative;background:var(--surface);border-color:var(--border);box-shadow:0 4px 0 var(--bdepth)">
+        <div class="floatxp">+25 XP</div>
+        <div class="lvl t-sunny"><div class="bdg">6</div><div class="mid"><div class="row2"><b>Level 6</b><span>70 / 100 XP</span></div><div class="bar t-sunny" style="height:14px"><i style="width:70%"></i></div></div></div>
+      </div>
+      <div class="label" style="margin:8px 0 0">CozyDailyGoalRing · in progress / reached</div>
+      <div class="row" style="gap:36px;align-items:center">
+        <div class="ringbox"><svg class="ringsvg" data-frac=".6" data-size="150" data-lw="16" data-tone="sunny"></svg><div class="mid"><div style="font-size:45px;font-weight:900;line-height:1">6</div><div style="font-size:13px;font-weight:700;color:var(--text2)">of 10 min</div></div></div>
+        <div class="ringbox t-matcha"><svg class="ringsvg" data-frac="1" data-size="150" data-lw="16" data-tone="matcha"></svg><div class="mid"><span data-icon="check" style="width:44px;height:44px;color:var(--accent)"></span><div style="font-size:13px;font-weight:900;color:var(--accent)">Goal reached!</div></div></div>
+      </div>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="label" style="margin-bottom:0">CozyLeaderboardRow</div>
+      <div style="font-size:12px;font-weight:800;letter-spacing:.8px;color:var(--text2);margin:0 0 -4px 6px">THIS WEEK</div>
+      <div class="card flush lb">
+        <div class="row"><div class="rk t-sunny" style="background:var(--face);box-shadow:0 3px 0 var(--depth);color:var(--ink)">1</div><div class="avatar t-peach" style="width:44px;height:44px;font-size:16px">Mi</div><div class="nm">Mia</div><span class="tr" style="color:#3C9457">↑</span><div class="xp"><span data-icon="bolt"></span>1240</div></div><div class="ldiv" style="margin-left:16px"></div>
+        <div class="row"><div class="rk" style="background:#C5CCD6;box-shadow:0 3px 0 #9AA3B1;color:#2C3340">2</div><div class="avatar t-blueberry" style="width:44px;height:44px;font-size:16px">Le</div><div class="nm">Leo</div><div class="xp"><span data-icon="bolt"></span>1105</div></div><div class="ldiv" style="margin-left:16px"></div>
+        <div class="row me"><div class="rk" style="background:#E0A47A;box-shadow:0 3px 0 #B97F57;color:#4A2A12">3</div><div class="avatar t-lavender" style="width:44px;height:44px;font-size:16px">Pa</div><div class="nm">Patryk</div><span class="tr" style="color:#3C9457">↑</span><div class="xp"><span data-icon="bolt"></span>980</div></div><div class="ldiv" style="margin-left:16px"></div>
+        <div class="row"><div class="rk plain">4</div><div class="avatar t-matcha" style="width:44px;height:44px;font-size:16px">Av</div><div class="nm">Ava</div><span class="tr" style="color:#CC4465">↓</span><div class="xp"><span data-icon="bolt"></span>910</div></div><div class="ldiv" style="margin-left:16px"></div>
+        <div class="row"><div class="rk plain">5</div><div class="avatar t-sunny" style="width:44px;height:44px;font-size:16px">Sa</div><div class="nm">Sam</div><div class="xp"><span data-icon="bolt"></span>760</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>CozyLevelBar · CozyFloatingText · CozyDailyGoalRing · CozyLeaderboardRow</span><span>12 / 18</span></div>
+</section>
+
+<!-- ============ BATCH 2 B ============ -->
+<section class="page">
+  <h2>Reward chest, hearts &amp; countdowns</h2>
+  <p class="sub">Moments of surprise and pressure: open a chest, lose a life, beat the clock.</p>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:26px 56px;align-items:start">
+    <div class="col" style="gap:12px">
+      <div class="label" style="margin-bottom:0">CozyRewardChest · closed → open</div>
+      <div class="row" style="gap:10px;justify-content:space-around;flex-wrap:nowrap"><div style="text-align:center"><svg class="chestsvg" data-open="0" width="230" height="250"></svg><div class="cap" style="margin-top:2px">closed (floats, tap me)</div></div><div style="text-align:center"><svg class="chestsvg" data-open="1" width="230" height="250"></svg><div class="cap" style="margin-top:2px">open: glow, sparkles, reward</div></div></div>
+      <div class="label" style="margin:14px 0 0">CozyHeartsView · losing a heart</div>
+      <div class="row" style="gap:50px;flex-wrap:nowrap"><div><svg class="hearts" data-n="5" data-of="5"></svg><div class="cap" style="text-align:left;margin-top:0">full</div></div><div><svg class="hearts" data-n="3" data-of="5" data-break="3"></svg><div class="cap" style="text-align:left;margin-top:0">one breaks in two, row shakes</div></div></div>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="label" style="margin-bottom:0">CozyCountdown</div>
+      <div class="cdcol t-berry"><div class="cdt"><div class="big">02</div><small>HRS</small></div><div class="sep">:</div><div class="cdt"><div class="big">14</div><small>MIN</small></div><div class="sep">:</div><div class="cdt"><div class="big">55</div><small>SEC</small></div></div>
+      <div class="cdcol t-berry urg" style="margin-top:4px"><div class="cdt"><div class="big" style="opacity:.55">00</div><small>HRS</small></div><div class="sep">:</div><div class="cdt"><div class="big" style="opacity:.55">00</div><small>MIN</small></div><div class="sep">:</div><div class="cdt"><div class="big">42</div><small>SEC · pulses</small></div></div>
+      <div class="label" style="margin:14px 0 0">CozyTimerRing</div>
+      <div class="row" style="gap:26px"><div class="ringbox"><svg class="ringsvg" data-frac=".8" data-size="84" data-lw="11" data-tone="matcha"></svg><div class="mid" style="font-size:29px;font-weight:900;color:#3C9457">24</div></div>
+        <div class="ringbox"><svg class="ringsvg" data-frac=".4" data-size="84" data-lw="11" data-tone="sunny"></svg><div class="mid" style="font-size:29px;font-weight:900;color:#B98308">12</div></div>
+        <div class="ringbox"><svg class="ringsvg" data-frac=".13" data-size="84" data-lw="11" data-tone="berry"></svg><div class="mid" style="font-size:29px;font-weight:900;color:#CC4465">4</div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>CozyRewardChest · CozyHeartsView · CozyCountdown · CozyTimerRing</span><span>13 / 18</span></div>
 </section>
 
 <!-- ============ 6. CHOICES & CARDS ============ -->
@@ -638,7 +719,7 @@ svg.mochi{display:block;overflow:visible}
       <div class="card tone t-lavender" style="font-weight:800;font-size:16px;color:var(--accent)">Pro tip: practice before bed for better memory.</div>
     </div>
   </div>
-  <div class="foot"><span>CozyChoiceTile · CozyCard</span><span>12 / 16</span></div>
+  <div class="foot"><span>CozyChoiceTile · CozyCard</span><span>14 / 18</span></div>
 </section>
 
 <!-- ============ 7. MASCOT ============ -->
@@ -661,7 +742,7 @@ svg.mochi{display:block;overflow:visible}
     <svg class="mochi" data-mochi="happy" data-size="110" data-tone="berry"></svg>
     <svg class="mochi" data-mochi="sleepy" data-size="110" data-tone="neutral"></svg>
   </div>
-  <div class="foot"><span>MochiView(mood:size:tone:animated:)</span><span>13 / 16</span></div>
+  <div class="foot"><span>MochiView(mood:size:tone:animated:)</span><span>15 / 18</span></div>
 </section>
 
 <!-- ============ 8. QUIZ FLOW ============ -->
@@ -700,7 +781,7 @@ svg.mochi{display:block;overflow:visible}
       <div class="fbar t-berry" style="margin:0 -16px"><div class="h"><svg class="mochi" data-mochi="sad" data-size="64" data-tone="peach"></svg><div><div class="t">Not quite</div><div class="m">Answer: The apple</div></div></div><div class="btn t-berry" style="margin-bottom:0">Got it</div></div>
     </div></div><div class="cap">3 · Not quite</div></div>
   </div>
-  <div class="foot"><span>CozyChoiceTile · CozyFeedbackBar · CozyProgressBar</span><span>14 / 16</span></div>
+  <div class="foot"><span>CozyChoiceTile · CozyFeedbackBar · CozyProgressBar</span><span>16 / 18</span></div>
 </section>
 
 <!-- ============ 9. PATH / CELEBRATION ============ -->
@@ -758,7 +839,7 @@ svg.mochi{display:block;overflow:visible}
         <div class="btn sm fit t-matcha" style="margin:0 auto">Add item</div></div>
     </div>
   </div>
-  <div class="foot"><span>CozyLessonPath · CozyTabBar · .cozyToast · CozyCelebrationView · CozyConfetti · CozyEmptyState</span><span>15 / 16</span></div>
+  <div class="foot"><span>CozyLessonPath · CozyTabBar · .cozyToast · CozyCelebrationView · CozyConfetti · CozyEmptyState</span><span>17 / 18</span></div>
 </section>
 
 <!-- ============ 10. DARK MODE ============ -->
@@ -795,7 +876,7 @@ svg.mochi{display:block;overflow:visible}
     <svg class="mochi" data-mochi="sleepy" data-size="130" data-tone="lavender"></svg>
     <div class="fbar t-matcha" style="flex:1;border-radius:20px;border:2px solid var(--face)"><div class="h" style="margin-bottom:0"><div class="t">Excellent!</div><div style="flex:1"></div><div class="btn sm fit t-matcha" style="margin-bottom:3px">Continue</div></div></div>
   </div>
-  <div class="foot"><span>Colors use Color(light:dark:) — no extra code needed</span><span>16 / 16</span></div>
+  <div class="foot"><span>Colors use Color(light:dark:) — no extra code needed</span><span>18 / 18</span></div>
 </section>
 
 <script>
@@ -958,6 +1039,60 @@ function applyTone(el,hex){const d=derive(hex);el.style.setProperty('--face',d.f
   g.innerHTML='<span></span>'; // Dec 1 2026 is a Tuesday
   for(let d=1;d<=31;d++){const s=document.createElement('span');s.textContent=d;
     if(d<=3)s.className='off'; if(d===17)s.className='today'; if(d===24)s.className='sel'; g.appendChild(s);}
+})();
+
+/* ---------- batch 2 drawings ---------- */
+(function(){
+  const T={matcha:'#7BCB8F',sunny:'#FFD56A',berry:'#F47C95'};
+  document.querySelectorAll('svg.ringsvg').forEach(el=>{
+    const size=+el.dataset.size, lw=+el.dataset.lw, f=+el.dataset.frac, r=(size-lw)/2, c=2*Math.PI*r;
+    el.setAttribute('width',size); el.setAttribute('height',size); el.setAttribute('viewBox',`0 0 ${size} ${size}`);
+    el.innerHTML=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#EADFCF" stroke-width="${lw}"/>
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${T[el.dataset.tone]}" stroke-width="${lw}" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/>`;
+  });
+  // hearts
+  const HEART='M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z';
+  document.querySelectorAll('svg.hearts').forEach(el=>{
+    const n=+el.dataset.n, of=+el.dataset.of, brk=el.dataset.break===undefined?-1:+el.dataset.break, sz=46, gap=10;
+    el.setAttribute('width',of*(sz+gap)); el.setAttribute('height',sz+34); el.setAttribute('viewBox',`0 0 ${of*(sz+gap)} ${sz+34}`);
+    let h='<defs><clipPath id="lh"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="rh"><rect x="12" y="0" width="12" height="24"/></clipPath></defs>';
+    for(let i=0;i<of;i++){
+      const x=i*(sz+gap), sc=sz/24, filled=i<n;
+      h+=`<g transform="translate(${x} 0) scale(${sc})"><path d="${HEART}" fill="${filled?'#F47C95':'#EADFCF'}"/></g>`;
+      if(i===brk){
+        h+=`<g transform="translate(${x-14} 26) rotate(-40 ${sz/4} ${sz/2}) scale(${sc})" opacity=".85"><path d="${HEART}" fill="#F47C95" clip-path="url(#lh)"/></g>
+            <g transform="translate(${x+14} 26) rotate(40 ${sz*0.75} ${sz/2}) scale(${sc})" opacity=".85"><path d="${HEART}" fill="#F47C95" clip-path="url(#rh)"/></g>`;
+      }
+    }
+    el.innerHTML=h;
+  });
+  // chest
+  document.querySelectorAll('svg.chestsvg').forEach(el=>{
+    const open=el.dataset.open==='1', W=230,H=250, cx=W/2, s=150, baseH=78, lidH=51, baseBottom=H-26, baseTop=baseBottom-baseH, bx=cx-s/2;
+    const wood='#FFAE86', woodD='#E98B60', gold='#FFD56A', goldD='#E9B33C', ink='#5A4310';
+    const r=51, lx=cx-78, lw=156, ly=baseTop+3-lidH, lb=baseTop+3;
+    const lid=`M${lx} ${lb} L${lx} ${ly+r} A${r} ${r} 0 0 1 ${lx+r} ${ly} L${lx+lw-r} ${ly} A${r} ${r} 0 0 1 ${lx+lw} ${ly+r} L${lx+lw} ${lb} Z`;
+    const id='c'+Math.random().toString(36).slice(2,7);
+    const bands=(x0,w,y0,h)=>`<rect x="${x0+24}" y="${y0}" width="15" height="${h}" fill="${gold}"/><rect x="${x0+w-24-15}" y="${y0}" width="15" height="${h}" fill="${gold}"/>`;
+    let g=`<defs><radialGradient id="${id}g"><stop offset="0" stop-color="${gold}" stop-opacity=".9"/><stop offset="1" stop-color="${gold}" stop-opacity="0"/></radialGradient>
+      <clipPath id="${id}b"><rect x="${bx}" y="${baseTop}" width="${s}" height="${baseH}" rx="13"/></clipPath><clipPath id="${id}l"><path d="${lid}"/></clipPath></defs>`;
+    if(open) g+=`<circle cx="${cx}" cy="${baseTop-6}" r="105" fill="url(#${id}g)"/>`;
+    g+=`<ellipse cx="${cx}" cy="${baseBottom+14}" rx="80" ry="7" fill="#000" opacity=".08"/>`;
+    g+=`<rect x="${bx}" y="${baseTop+6}" width="${s}" height="${baseH}" rx="13" fill="${woodD}"/><rect x="${bx}" y="${baseTop}" width="${s}" height="${baseH}" rx="13" fill="${wood}"/>`;
+    g+=`<g clip-path="url(#${id}b)">${bands(bx,s,baseTop,baseH)}${open?`<rect x="${cx-63}" y="${baseTop+2}" width="126" height="15" rx="6" fill="#000" opacity=".4"/>`:''}</g>`;
+    g+=`<rect x="${cx-15}" y="${baseTop+11}" width="30" height="33" rx="6" fill="${gold}"/><circle cx="${cx}" cy="${baseTop+27}" r="4.5" fill="${ink}"/>`;
+    const rot=open?`translate(-6 -3) rotate(-30 ${lx} ${lb})`:'';
+    g+=`<g transform="${rot}"><path d="${lid}" fill="${wood}"/><g clip-path="url(#${id}l)">${bands(lx,lw,ly,lidH)}</g><rect x="${lx}" y="${lb-5}" width="${lw}" height="5" fill="${woodD}"/></g>`;
+    if(open){
+      g+=`<g transform="translate(${cx-46} 2)"><rect x="0" y="3" width="92" height="36" rx="18" fill="${goldD}"/><rect x="0" y="0" width="92" height="36" rx="18" fill="${gold}"/>
+        <path d="M24 9l7 8-7 11-7-11z" fill="${ink}"/><text x="40" y="25" font-family="Nunito" font-weight="900" font-size="20" fill="${ink}">+50</text></g>`;
+      const cols=['#FFD56A','#FFAE86','#F47C95','#86AEF5'];
+      for(let i=0;i<8;i++){const a=i/8*Math.PI*2, px=cx+Math.cos(a)*112, py=baseTop-10+Math.sin(a)*84, sz=i%2?5:8;
+        g+=`<path d="M${px} ${py-sz}l${sz*.3} ${sz*.7} ${sz*.7} ${sz*.3}-${sz*.7} ${sz*.3}-${sz*.3} ${sz*.7}-${sz*.3}-${sz*.7}-${sz*.7}-${sz*.3} ${sz*.7}-${sz*.3}z" fill="${cols[i%4]}"/>`;}
+    }
+    el.setAttribute('viewBox',`0 0 ${W} ${H}`); el.innerHTML=g;
+  });
+  document.querySelectorAll('.page [data-icon]').forEach(el=>{ if(!el.innerHTML) el.innerHTML=`<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block">${ICONS[el.dataset.icon]||''}</svg>`; });
 })();
 </script>
 </body>

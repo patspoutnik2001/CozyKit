@@ -88,6 +88,7 @@ public struct GalleryView: View {
                 }
                 BatchOneGallery(showDialog: $showDialog, showSheet: $showSheet,
                                 showOnboarding: $showOnboarding)
+                BatchTwoGallery()
             }
             .padding(20)
             .padding(.bottom, 40)

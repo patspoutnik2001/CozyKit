@@ -62,4 +62,12 @@ final class CozyKitTests: XCTestCase {
     func testStreakWeekWithoutToday() {
         XCTAssertEqual(CozyStreakWeek.states(completed: [true, false], todayIndex: nil), [.done, .missed])
     }
+
+    func testCountdownParts() {
+        let parts = CozyCountdown.parts(remaining: 3725)
+        XCTAssertEqual(parts.hours, 1)
+        XCTAssertEqual(parts.minutes, 2)
+        XCTAssertEqual(parts.seconds, 5)
+        XCTAssertEqual(CozyCountdown.parts(remaining: -10).seconds, 0)
+    }
 }

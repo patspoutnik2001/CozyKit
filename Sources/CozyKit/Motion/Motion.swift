@@ -243,7 +243,10 @@ public struct CozySparkleBurst: View {
             progress = 0
             isShowing = true
             withAnimation(.easeOut(duration: 0.65)) { progress = 1 }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { isShowing = false }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
+                isShowing = false
+                progress = 0   // reset so the next burst animates from the start again
+            }
         }
     }
 }
