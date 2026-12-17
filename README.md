@@ -62,7 +62,10 @@ struct WelcomeView: View {
 | Controls | `CozyButton` (solid / outline), `CozyTextField`, `CozyToggleStyle`, `CozyChip`, `CozyChoiceTile`, `CozySegmentedControl`, `CozySlider`, `CozyStepper` |
 | Date & time | `CozyCalendar`, `CozyTimePicker`, `CozyDateTimePicker`, `CozyDateField` (opens a sheet) |
 | Colors | `CozySwatches` (92 pastel colors), `CozySwatchPicker`, `CozyTone.swatch(_:)`, `CozyTone.custom(hex:)` |
-| Containers | `CozyCard`, `CozyAvatar`, `CozyTabBar` |
+| Containers | `CozyCard`, `CozyAvatar`, `CozyTabBar`, `CozyNavigationBar`, `CozyIconButton`, `CozyListSection` / `CozyListRow` |
+| Selection | `CozyCheckbox`, `CozyRadioGroup`, `CozySearchBar`, `CozyPageDots` |
+| Overlays | `.cozyDialog`, `.cozyBottomSheet`, `CozyOnboardingPager`, `CozySpeechBubble`, `CozyMochiSays` |
+| Achievements | `CozyStreakWeek`, `CozyAchievementBadge` |
 | Progress and game | `CozyProgressBar`, `CozyProgressRing`, `CozyStatPill` (streak, hearts, gems, XP), `CozyLessonPath` |
 | Feedback | `CozyFeedbackBar`, `.cozyToast`, `CozyConfetti`, `CozyEmptyState`, `CozyCelebrationView` |
 | Motion | `CozyMotion`, `.cozyAppear`, `.cozyShake`, `.cozyPop`, `.cozyPulse`, `.cozyFloat`, `.cozyShimmer`, `CozySparkleBurst`, `CozyLoader`, `CozySkeleton` |

@@ -25,8 +25,23 @@ public struct GalleryView: View {
     @State private var burst = false
     @State private var saving = false
     @State private var replay = 0
+    @State private var showDialog = false
+    @State private var showSheet = false
+    @State private var showOnboarding = false
+    @State private var plan = "Free"
 
     public init() {}
+
+    private let planHints = ["Free": "Lessons with ads", "Plus": "No ads, unlimited hearts", "Family": "Up to 6 people"]
+
+    private let onboardingPages = [
+        CozyOnboardingPage(mood: .cheer, title: "Learn by playing",
+                           message: "Short, fun lessons that fit into your day.", tone: .peach),
+        CozyOnboardingPage(mood: .happy, title: "Keep your streak",
+                           message: "Practice a little every day and watch it grow.", tone: .sunny),
+        CozyOnboardingPage(mood: .thinking, title: "See your progress",
+                           message: "Earn badges and level up as you learn.", tone: .lavender)
+    ]
 
     private let avatarNames = ["AB", "CD", "EF", "GH", "IJ"]
     private let avatarTones: [CozyTone] = [.matcha, .blueberry, .peach, .berry, .sunny]
@@ -71,12 +86,25 @@ public struct GalleryView: View {
                     moments
                     motion
                 }
+                BatchOneGallery(showDialog: $showDialog, showSheet: $showSheet,
+                                showOnboarding: $showOnboarding)
             }
             .padding(20)
             .padding(.bottom, 40)
         }
         .cozyScreenBackground()
         .cozyToast(isPresented: $showToast, message: "Saved! Nice work.")
+        .cozyDialog(isPresented: $showDialog, mood: .sad, title: "Leave lesson?",
+                    message: "You will lose your progress.", confirmTitle: "Keep going",
+                    cancelTitle: "Quit") { showToast = true }
+        .cozyBottomSheet(isPresented: $showSheet, title: "Pick a plan") {
+            CozyRadioGroup(["Free", "Plus", "Family"], selection: $plan,
+                           title: { $0 }, subtitle: { planHints[$0] })
+            CozyButton("Choose plan") { showSheet = false }
+        }
+        .fullScreenCover(isPresented: $showOnboarding) {
+            CozyOnboardingPager(pages: onboardingPages) { showOnboarding = false }
+        }
         .fullScreenCover(isPresented: $showCelebration) {
             CozyCelebrationView(
                 stats: [

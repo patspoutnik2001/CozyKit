@@ -52,4 +52,14 @@ final class CozyKitTests: XCTestCase {
         let start = calendar.date(from: DateComponents(year: 2026, month: 2, day: 1))!
         XCTAssertEqual(calendar.range(of: .day, in: .month, for: start)?.count, 28)
     }
+
+    func testStreakWeekStates() {
+        let states = CozyStreakWeek.states(completed: [true, false, true, false, false],
+                                           todayIndex: 3)
+        XCTAssertEqual(states, [.done, .missed, .done, .today, .upcoming])
+    }
+
+    func testStreakWeekWithoutToday() {
+        XCTAssertEqual(CozyStreakWeek.states(completed: [true, false], todayIndex: nil), [.done, .missed])
+    }
 }
