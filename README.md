@@ -67,6 +67,7 @@ struct WelcomeView: View {
 | Overlays | `.cozyDialog`, `.cozyBottomSheet`, `CozyOnboardingPager`, `CozySpeechBubble`, `CozyMochiSays` |
 | Achievements | `CozyStreakWeek`, `CozyAchievementBadge` |
 | Gamification | `CozyLevelBar`, `CozyFloatingText`, `CozyDailyGoalRing`, `CozyLeaderboardRow`, `CozyRewardChest`, `CozyHeartsView`, `CozyCountdown`, `CozyTimerRing` |
+| Charts | `CozyBarChart`, `CozyLineChart`, `CozyDonutChart`, `CozySparkline`, `CozyChartLegend`, `CozyStatCard`, `CozyActivityGrid` |
 | Progress and game | `CozyProgressBar`, `CozyProgressRing`, `CozyStatPill` (streak, hearts, gems, XP), `CozyLessonPath` |
 | Feedback | `CozyFeedbackBar`, `.cozyToast`, `CozyConfetti`, `CozyEmptyState`, `CozyCelebrationView` |
 | Motion | `CozyMotion`, `.cozyAppear`, `.cozyShake`, `.cozyPop`, `.cozyPulse`, `.cozyFloat`, `.cozyShimmer`, `CozySparkleBurst`, `CozyLoader`, `CozySkeleton` |
@@ -120,6 +121,24 @@ CozyButton("Save", isLoading: isSaving) { save() }      // bouncing dots inside 
 CozyLoader()                                            // three bouncing dots
 CozySkeleton(width: 160)                                // shimmering placeholder
 CozySparkleBurst(trigger: didSucceed)                   // ring of stars
+```
+
+## Charts
+
+Pure SwiftUI (no dependencies), animated, pastel, tap to inspect.
+
+```swift
+CozyBarChart([CozyChartPoint("Mon", 12), CozyChartPoint("Tue", 25), CozyChartPoint("Wed", 18)])
+
+CozyLineChart(points, tone: .matcha)                       // smooth line, soft area, dots
+
+CozyDonutChart([CozyChartSlice("Vocabulary", 40, tone: .matcha),
+                CozyChartSlice("Grammar", 25, tone: .blueberry)],
+               centerTitle: "6h", centerSubtitle: "this week")
+CozyChartLegend(slices: slices)
+
+CozyStatCard("Lessons", value: "128", delta: "+12%", trend: [3, 5, 4, 7, 6, 9, 12])
+CozyActivityGrid(values: dailyMinutes)                      // 7 rows, one column per week
 ```
 
 ## Theming

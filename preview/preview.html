@@ -263,6 +263,25 @@ svg.mochi{display:block;overflow:visible}
 .cdt small{font-size:12px;font-weight:900;letter-spacing:.5px;color:var(--text2)}
 .cdcol{display:flex;gap:8px;align-items:flex-start}.cdcol .sep{font-size:32px;font-weight:900;color:var(--text2);height:60px;display:flex;align-items:center}
 .urg .big{transform:scale(1.07)}
+
+/* ---------- charts ---------- */
+.chart{display:flex;gap:8px}
+.chart .axis{width:34px;position:relative;flex:none}
+.chart .axis span{position:absolute;right:0;font-size:11px;font-weight:800;color:var(--text2);transform:translateY(-6px)}
+.chart .plot{flex:1;position:relative}
+.chart .gl{position:absolute;left:0;right:0;height:2px;background:var(--border);opacity:.7}
+.chart .gl.base{opacity:1}
+.chart .bars{position:absolute;left:0;right:0;bottom:0;top:0;display:flex;align-items:flex-end;gap:8px}
+.chart .bcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;transition:none}
+.chart .bcol .bar3{width:100%;max-width:44px;border-radius:12px;background:var(--face);box-shadow:0 4px 0 var(--depth);margin-bottom:4px}
+.chart .bcol.bdim{opacity:.45}
+.tip{background:var(--text);color:var(--bg);font-weight:900;font-size:12.5px;padding:4px 10px;border-radius:99px;margin-bottom:6px;white-space:nowrap}
+.xl{display:flex;gap:8px;margin-left:42px;margin-top:10px}
+.xl span{flex:1;text-align:center;font-size:12.5px;font-weight:800;color:var(--text2)}
+.kpi .v{font-size:30px;font-weight:900;line-height:1.1}
+.kpi .t{font-size:12.5px;font-weight:800;color:var(--text2)}
+.kpi .dl{display:inline-flex;align-items:center;gap:2px;font-weight:900;font-size:12.5px;padding:4px 8px;border-radius:99px;background:var(--soft);color:var(--accent)}
+.hm{display:flex;gap:5px}.hm div{display:flex;flex-direction:column;gap:5px}.hm i{display:block;width:18px;height:18px;border-radius:5.4px}
 .rbtn [data-icon]{width:16px;height:16px}
 .stp .b [data-icon]{width:18px;height:18px}
 .dfield>[data-icon]:first-child{width:20px;height:20px}
@@ -315,7 +334,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozyPalette · CozyFont · CozySpacing · CozyRadius</span><span>2 / 18</span></div>
+  <div class="foot"><span>CozyPalette · CozyFont · CozySpacing · CozyRadius</span><span>2 / 20</span></div>
 </section>
 
 <!-- ============ 3. BUTTONS ============ -->
@@ -353,7 +372,7 @@ svg.mochi{display:block;overflow:visible}
     <div style="flex:1"><div style="font-weight:900;font-size:20px">Ready for today's lesson?</div><div style="font-weight:700;font-size:14px;color:var(--text2)">5 minutes keeps your streak alive.</div></div>
     <div class="btn sm fit outline t-blueberry">Not now</div><div class="btn md fit t-matcha">Start</div>
   </div>
-  <div class="foot"><span>CozyButton · CozyButtonStyle · CozyOutlineButtonStyle</span><span>3 / 18</span></div>
+  <div class="foot"><span>CozyButton · CozyButtonStyle · CozyOutlineButtonStyle</span><span>3 / 20</span></div>
 </section>
 
 <!-- ============ 4. GAME UI ============ -->
@@ -408,7 +427,7 @@ svg.mochi{display:block;overflow:visible}
     <span class="stat t-berry"><span data-icon="heart"></span>5</span>
     <span class="stat t-blueberry"><span data-icon="diamond"></span>340</span>
   </div>
-  <div class="foot"><span>CozyStatPill · CozyProgressBar · CozyProgressRing · CozyChip · CozyAvatar</span><span>4 / 18</span></div>
+  <div class="foot"><span>CozyStatPill · CozyProgressBar · CozyProgressRing · CozyChip · CozyAvatar</span><span>4 / 20</span></div>
 </section>
 
 <!-- ============ 5. INPUTS ============ -->
@@ -432,7 +451,7 @@ svg.mochi{display:block;overflow:visible}
       <div class="row" style="gap:10px"><span class="chip on t-peach">Beginner</span><span class="chip">Intermediate</span><span class="chip">Advanced</span></div>
     </div>
   </div>
-  <div class="foot"><span>CozyTextField · CozyToggleStyle</span><span>5 / 18</span></div>
+  <div class="foot"><span>CozyTextField · CozyToggleStyle</span><span>5 / 20</span></div>
 </section>
 
 
@@ -451,7 +470,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozySwatches.all · CozySwatchPicker · CozyTone.swatch(_:) · CozyTone.custom(hex:)</span><span>6 / 18</span></div>
+  <div class="foot"><span>CozySwatches.all · CozySwatchPicker · CozyTone.swatch(_:) · CozyTone.custom(hex:)</span><span>6 / 20</span></div>
 </section>
 
 <!-- ============ DATE & TIME ============ -->
@@ -490,7 +509,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozyCalendar · CozyTimePicker · CozyDateTimePicker(components:) · CozyDateField</span><span>7 / 18</span></div>
+  <div class="foot"><span>CozyCalendar · CozyTimePicker · CozyDateTimePicker(components:) · CozyDateField</span><span>7 / 20</span></div>
 </section>
 
 <!-- ============ MORE CONTROLS ============ -->
@@ -522,7 +541,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozySegmentedControl · CozySlider · CozyStepper</span><span>8 / 18</span></div>
+  <div class="foot"><span>CozySegmentedControl · CozySlider · CozyStepper</span><span>8 / 20</span></div>
 </section>
 
 
@@ -556,7 +575,7 @@ svg.mochi{display:block;overflow:visible}
       <div class="says t-lavender"><svg class="mochi" data-mochi="thinking" data-size="92" data-tone="peach"></svg><div class="bubble tone l" style="margin-left:10px">Tip: tap a word to hear it.</div></div>
     </div>
   </div>
-  <div class="foot"><span>CozyNavigationBar · CozyIconButton · CozyListSection · CozyListRow · CozySearchBar · CozySpeechBubble · CozyMochiSays</span><span>9 / 18</span></div>
+  <div class="foot"><span>CozyNavigationBar · CozyIconButton · CozyListSection · CozyListRow · CozySearchBar · CozySpeechBubble · CozyMochiSays</span><span>9 / 20</span></div>
 </section>
 
 <!-- ============ SELECTION / ACHIEVEMENTS ============ -->
@@ -595,7 +614,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozyCheckbox · CozyRadioGroup · CozyPageDots · CozyStreakWeek · CozyAchievementBadge</span><span>10 / 18</span></div>
+  <div class="foot"><span>CozyCheckbox · CozyRadioGroup · CozyPageDots · CozyStreakWeek · CozyAchievementBadge</span><span>10 / 20</span></div>
 </section>
 
 <!-- ============ OVERLAYS ============ -->
@@ -635,7 +654,7 @@ svg.mochi{display:block;overflow:visible}
         <div class="btn t-peach" style="width:100%;margin-bottom:12px;margin-top:6px">Continue</div>
     </div></div><div class="cap">CozyOnboardingPager</div></div>
   </div>
-  <div class="foot"><span>.cozyDialog · .cozyBottomSheet · CozyOnboardingPager</span><span>11 / 18</span></div>
+  <div class="foot"><span>.cozyDialog · .cozyBottomSheet · CozyOnboardingPager</span><span>11 / 20</span></div>
 </section>
 
 
@@ -668,7 +687,7 @@ svg.mochi{display:block;overflow:visible}
       </div>
     </div>
   </div>
-  <div class="foot"><span>CozyLevelBar · CozyFloatingText · CozyDailyGoalRing · CozyLeaderboardRow</span><span>12 / 18</span></div>
+  <div class="foot"><span>CozyLevelBar · CozyFloatingText · CozyDailyGoalRing · CozyLeaderboardRow</span><span>12 / 20</span></div>
 </section>
 
 <!-- ============ BATCH 2 B ============ -->
@@ -692,7 +711,58 @@ svg.mochi{display:block;overflow:visible}
         <div class="ringbox"><svg class="ringsvg" data-frac=".13" data-size="84" data-lw="11" data-tone="berry"></svg><div class="mid" style="font-size:29px;font-weight:900;color:#CC4465">4</div></div></div>
     </div>
   </div>
-  <div class="foot"><span>CozyRewardChest · CozyHeartsView · CozyCountdown · CozyTimerRing</span><span>13 / 18</span></div>
+  <div class="foot"><span>CozyRewardChest · CozyHeartsView · CozyCountdown · CozyTimerRing</span><span>13 / 20</span></div>
+</section>
+
+
+<!-- ============ CHARTS A ============ -->
+<section class="page">
+  <h2>Bar &amp; line charts</h2>
+  <p class="sub">Chunky pastel bars with a depth edge, and a smooth line that draws itself. Tap to inspect a value.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:30px 48px;align-items:start">
+    <div>
+      <div class="label">CozyBarChart · tapped bar + highlighted Saturday</div>
+      <div class="card t-blueberry" style="background:var(--surface);border-color:var(--border);box-shadow:0 4px 0 var(--bdepth)">
+        <div style="font-weight:800;font-size:17px;margin-bottom:12px">Minutes practiced</div>
+        <div class="chart"><div class="axis" id="barAxis" style="height:220px"></div><div class="plot" id="barPlot" style="height:220px"></div></div>
+        <div class="xl" id="barX"></div>
+      </div>
+    </div>
+    <div>
+      <div class="label">CozyLineChart · smooth line, area, dots, selected point</div>
+      <div class="card t-matcha" style="background:var(--surface);border-color:var(--border);box-shadow:0 4px 0 var(--bdepth)">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px;flex-wrap:nowrap"><span style="font-weight:800;font-size:17px">XP this week</span><span class="stat t-sunny"><span data-icon="bolt"></span>705</span></div>
+        <div class="chart"><div class="axis" id="lineAxis" style="height:220px"></div><div class="plot" id="linePlot" style="height:220px"></div></div>
+        <div class="xl" id="lineX"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>CozyBarChart · CozyLineChart</span><span>14 / 20</span></div>
+</section>
+
+<!-- ============ CHARTS B ============ -->
+<section class="page">
+  <h2>Donut, stat cards &amp; activity grid</h2>
+  <p class="sub">Slices sweep in with rounded ends; stat cards carry a sparkline; the grid shows consistency at a glance.</p>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:26px 48px;align-items:start">
+    <div class="col" style="gap:14px">
+      <div class="label" style="margin-bottom:0">CozyDonutChart · CozyChartLegend</div>
+      <div class="card"><div class="row" style="gap:22px;flex-wrap:nowrap;align-items:center">
+        <div class="ringbox"><svg class="donut" data-sel="-1" data-title="6h" data-sub="this week"></svg></div>
+        <div class="ringbox"><svg class="donut" data-sel="1"></svg></div>
+        <div class="col" style="gap:10px;flex:1" id="legend"></div></div>
+        <div class="cap" style="text-align:left;margin-top:6px">default · tapped slice pulls out and shows its share</div></div>
+      <div class="label" style="margin:10px 0 0">CozyActivityGrid</div>
+      <div class="card"><div style="font-weight:800;font-size:17px;margin-bottom:12px">Last 15 weeks</div><div class="hm t-matcha" id="hm"></div></div>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="label" style="margin-bottom:0">CozyStatCard · CozySparkline</div>
+      <div class="card kpi t-matcha" style="background:var(--surface);border-color:var(--border);box-shadow:0 4px 0 var(--bdepth)"><div class="t">LESSONS</div><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div class="v">128</div><span class="dl">↗ +12%</span></div><svg class="spark" data-vals="3,5,4,7,6,9,12" width="100%" height="48"></svg></div>
+      <div class="card kpi t-berry" style="background:var(--surface);border-color:var(--border);box-shadow:0 4px 0 var(--bdepth)"><div class="t">ACCURACY</div><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div class="v">92%</div><span class="dl">↘ -2%</span></div><svg class="spark" data-vals="95,94,96,93,94,92" width="100%" height="48"></svg></div>
+      <div class="card kpi t-blueberry" style="background:var(--surface);border-color:var(--border);box-shadow:0 4px 0 var(--bdepth)"><div class="t">STUDY TIME</div><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div class="v">6h 20m</div><span class="dl">↗ +8%</span></div><svg class="spark" data-vals="20,35,25,50,40,60,55" width="100%" height="48"></svg></div>
+    </div>
+  </div>
+  <div class="foot"><span>CozyDonutChart · CozyChartLegend · CozyStatCard · CozySparkline · CozyActivityGrid</span><span>15 / 20</span></div>
 </section>
 
 <!-- ============ 6. CHOICES & CARDS ============ -->
@@ -719,7 +789,7 @@ svg.mochi{display:block;overflow:visible}
       <div class="card tone t-lavender" style="font-weight:800;font-size:16px;color:var(--accent)">Pro tip: practice before bed for better memory.</div>
     </div>
   </div>
-  <div class="foot"><span>CozyChoiceTile · CozyCard</span><span>14 / 18</span></div>
+  <div class="foot"><span>CozyChoiceTile · CozyCard</span><span>16 / 20</span></div>
 </section>
 
 <!-- ============ 7. MASCOT ============ -->
@@ -742,7 +812,7 @@ svg.mochi{display:block;overflow:visible}
     <svg class="mochi" data-mochi="happy" data-size="110" data-tone="berry"></svg>
     <svg class="mochi" data-mochi="sleepy" data-size="110" data-tone="neutral"></svg>
   </div>
-  <div class="foot"><span>MochiView(mood:size:tone:animated:)</span><span>15 / 18</span></div>
+  <div class="foot"><span>MochiView(mood:size:tone:animated:)</span><span>17 / 20</span></div>
 </section>
 
 <!-- ============ 8. QUIZ FLOW ============ -->
@@ -781,7 +851,7 @@ svg.mochi{display:block;overflow:visible}
       <div class="fbar t-berry" style="margin:0 -16px"><div class="h"><svg class="mochi" data-mochi="sad" data-size="64" data-tone="peach"></svg><div><div class="t">Not quite</div><div class="m">Answer: The apple</div></div></div><div class="btn t-berry" style="margin-bottom:0">Got it</div></div>
     </div></div><div class="cap">3 · Not quite</div></div>
   </div>
-  <div class="foot"><span>CozyChoiceTile · CozyFeedbackBar · CozyProgressBar</span><span>16 / 18</span></div>
+  <div class="foot"><span>CozyChoiceTile · CozyFeedbackBar · CozyProgressBar</span><span>18 / 20</span></div>
 </section>
 
 <!-- ============ 9. PATH / CELEBRATION ============ -->
@@ -839,7 +909,7 @@ svg.mochi{display:block;overflow:visible}
         <div class="btn sm fit t-matcha" style="margin:0 auto">Add item</div></div>
     </div>
   </div>
-  <div class="foot"><span>CozyLessonPath · CozyTabBar · .cozyToast · CozyCelebrationView · CozyConfetti · CozyEmptyState</span><span>17 / 18</span></div>
+  <div class="foot"><span>CozyLessonPath · CozyTabBar · .cozyToast · CozyCelebrationView · CozyConfetti · CozyEmptyState</span><span>19 / 20</span></div>
 </section>
 
 <!-- ============ 10. DARK MODE ============ -->
@@ -876,7 +946,7 @@ svg.mochi{display:block;overflow:visible}
     <svg class="mochi" data-mochi="sleepy" data-size="130" data-tone="lavender"></svg>
     <div class="fbar t-matcha" style="flex:1;border-radius:20px;border:2px solid var(--face)"><div class="h" style="margin-bottom:0"><div class="t">Excellent!</div><div style="flex:1"></div><div class="btn sm fit t-matcha" style="margin-bottom:3px">Continue</div></div></div>
   </div>
-  <div class="foot"><span>Colors use Color(light:dark:) — no extra code needed</span><span>18 / 18</span></div>
+  <div class="foot"><span>Colors use Color(light:dark:) — no extra code needed</span><span>20 / 20</span></div>
 </section>
 
 <script>
@@ -1093,6 +1163,78 @@ function applyTone(el,hex){const d=derive(hex);el.style.setProperty('--face',d.f
     el.setAttribute('viewBox',`0 0 ${W} ${H}`); el.innerHTML=g;
   });
   document.querySelectorAll('.page [data-icon]').forEach(el=>{ if(!el.innerHTML) el.innerHTML=`<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block">${ICONS[el.dataset.icon]||''}</svg>`; });
+})();
+
+/* ---------- charts ---------- */
+(function(){
+  const COL={matcha:['#7BCB8F','#56A56B','#3C9457'],blueberry:['#86AEF5','#5F88D6','#3F6FCB'],peach:['#FFAE86','#E98B60','#D0693A'],sunny:['#FFD56A','#E9B33C','#B98308'],lavender:['#BBA6F0','#9983D3','#7B63C4'],berry:['#F47C95','#D25873','#CC4465']};
+  const niceScale=(m,d=4)=>{const raw=m/d,e=Math.floor(Math.log10(raw)),mag=Math.pow(10,e),f=raw/mag;const nice=[1,1.5,2,2.5,3,4,5,6,8,10].find(c=>f<=c+1e-9)||10;return {max:nice*mag*d,step:nice*mag};};
+  const fmt=v=>v>=1000?(v/1000).toFixed(1)+'k':(v%1===0?String(v):v.toFixed(1));
+  function axis(id,sc,h){const a=document.getElementById(id);for(let i=0;i<4;i++){const sp=document.createElement('span');sp.textContent=fmt(sc.max-i*sc.step);sp.style.top=(h/4*i)+'px';a.appendChild(sp);}}
+  function grid(el,h){for(let i=0;i<4;i++){const g=document.createElement('div');g.className='gl';g.style.top=(h/4*i)+'px';el.appendChild(g);}const b=document.createElement('div');b.className='gl base';b.style.bottom='0';el.appendChild(b);}
+  // ----- bar
+  (function(){
+    const data=[['Mon',12],['Tue',25],['Wed',18],['Thu',32],['Fri',22],['Sat',40,'sunny'],['Sun',15]], H=220, sc=niceScale(40*1.08);
+    axis('barAxis',sc,H); const plot=document.getElementById('barPlot'); grid(plot,H);
+    const bars=document.createElement('div'); bars.className='bars'; plot.appendChild(bars);
+    data.forEach((d,i)=>{const c=COL[d[2]||'blueberry'];const col=document.createElement('div');col.className='bcol'+(i===3?'':' bdim');
+      col.style.setProperty('--face',c[0]);col.style.setProperty('--depth',c[1]);
+      if(i===3){const t=document.createElement('div');t.className='tip';t.textContent=d[1];col.appendChild(t);}
+      const b=document.createElement('div');b.className='bar3';b.style.height=Math.max(d[1]/sc.max*H,8)+'px';col.appendChild(b);bars.appendChild(col);});
+    const xl=document.getElementById('barX'); data.forEach(d=>{const s=document.createElement('span');s.textContent=d[0];xl.appendChild(s);});
+    document.querySelectorAll('#barX').forEach(e=>e.style.marginLeft='42px');
+  })();
+  // ----- line
+  function pts(vals,W,H,edge,inset){return vals.map((v,i)=>{const n=vals.length;const x=n===1?W/2:(edge?inset+(W-2*inset)*i/(n-1):W*(i+.5)/n);return [x,H*(1-Math.min(Math.max(v,0),1))];});}
+  function path(P,smooth){let d=`M${P[0][0]} ${P[0][1]}`;if(!smooth){P.slice(1).forEach(p=>d+=` L${p[0]} ${p[1]}`);return d;}
+    for(let i=0;i<P.length-1;i++){const p0=P[Math.max(i-1,0)],p1=P[i],p2=P[i+1],p3=P[Math.min(i+2,P.length-1)];
+      d+=` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6}, ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6}, ${p2[0]} ${p2[1]}`;}return d;}
+  (function(){
+    const raw=[40,65,55,90,80,120,105,150], H=220, W=490, sc=niceScale(150*1.08), c=COL.matcha;
+    axis('lineAxis',sc,H); const plot=document.getElementById('linePlot'); grid(plot,H);
+    const P=pts(raw.map(v=>v/sc.max),W,H,false,0), sel=6, d=path(P,true);
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width','100%'); svg.setAttribute('height',H); svg.style.position='absolute'; svg.style.inset='0'; svg.style.overflow='visible';
+    let h=`<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}" stop-opacity=".4"/><stop offset="1" stop-color="${c[0]}" stop-opacity=".02"/></linearGradient></defs>`;
+    h+=`<path d="${d} L${P[P.length-1][0]} ${H} L${P[0][0]} ${H} Z" fill="url(#lg)"/>`;
+    h+=`<line x1="${P[sel][0]}" y1="0" x2="${P[sel][0]}" y2="${H}" stroke="${c[0]}" stroke-opacity=".7" stroke-width="2" stroke-dasharray="5 5"/>`;
+    h+=`<path d="${d}" transform="translate(0 3)" fill="none" stroke="${c[1]}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c[0]}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    P.forEach((p,i)=>{const r=i===sel?10:6.5;h+=`<circle cx="${p[0]}" cy="${p[1]+2}" r="${r}" fill="${c[1]}"/><circle cx="${p[0]}" cy="${p[1]}" r="${r-(i===sel?2.5:1.75)}" fill="#fff" stroke="${c[0]}" stroke-width="${i===sel?5:3.5}"/>`;});
+    h+=`<g transform="translate(${P[sel][0]-20} ${P[sel][1]-44})"><rect width="40" height="24" rx="12" fill="#4B3F52"/><text x="20" y="17" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#FFF8EE">${raw[sel]}</text></g>`;
+    svg.innerHTML=h; plot.appendChild(svg);
+    const xl=document.getElementById('lineX'); raw.forEach((_,i)=>{const s=document.createElement('span');s.textContent=i+1;xl.appendChild(s);});
+  })();
+  // ----- donut
+  const slices=[['Vocabulary',40,'matcha'],['Grammar',25,'blueberry'],['Listening',20,'peach'],['Speaking',15,'lavender']];
+  const tot=slices.reduce((a,b)=>a+b[1],0); const bnd=[0]; slices.forEach(s=>bnd.push(bnd[bnd.length-1]+s[1]/tot));
+  document.querySelectorAll('svg.donut').forEach(el=>{
+    const size=170, lw=26, sel=+el.dataset.sel, r=(size-lw)/2, circ=2*Math.PI*r, cap=(lw/2)/circ, gap=5/circ, W=size+24;
+    el.setAttribute('viewBox',`0 0 ${W} ${W}`); el.setAttribute('width',W); el.setAttribute('height',W);
+    let h=`<circle cx="${W/2}" cy="${W/2}" r="${r}" fill="none" stroke="#F6EEE2" stroke-width="${lw}"/>`;
+    slices.forEach((s,i)=>{const st=bnd[i],en=bnd[i+1],span=en-st,rounded=span>2*cap+gap;const lo=rounded?st+cap+gap/2:st+gap/2,hi=rounded?en-cap-gap/2:Math.max(en-gap/2,lo);
+      const c=COL[s[2]]; const dim=sel>=0&&sel!==i; const w=sel===i?lw+10:lw;
+      h+=`<circle cx="${W/2}" cy="${W/2}" r="${r}" fill="none" stroke="${c[0]}" stroke-width="${w}" stroke-linecap="${rounded?'round':'butt'}" stroke-dasharray="${(hi-lo)*circ} ${circ}" transform="rotate(${-90+lo*360} ${W/2} ${W/2})" opacity="${dim?.4:1}"/>`;});
+    if(sel>=0){const s=slices[sel],share=Math.round((bnd[sel+1]-bnd[sel])*100),c=COL[s[2]];
+      h+=`<text x="${W/2}" y="${W/2+6}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="34" fill="${c[2]}">${share}%</text><text x="${W/2}" y="${W/2+26}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="13" fill="#8D8095">${s[0]}</text>`;
+    } else {h+=`<text x="${W/2}" y="${W/2+6}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="34" fill="#4B3F52">${el.dataset.title}</text><text x="${W/2}" y="${W/2+26}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="13" fill="#8D8095">${el.dataset.sub}</text>`;}
+    el.innerHTML=h;
+  });
+  const lg=document.getElementById('legend'); if(lg) slices.forEach(s=>{const c=COL[s[2]];const row=document.createElement('div');row.className='row';row.style.cssText='gap:10px;flex-wrap:nowrap';
+    row.innerHTML=`<span style="width:16px;height:16px;border-radius:5px;background:${c[0]};box-shadow:0 2px 0 ${c[1]};flex:none"></span><span style="font-weight:700;font-size:16px;flex:1">${s[0]}</span><span style="font-weight:900;font-size:17px;color:#8D8095">${Math.round(s[1]/tot*100)}%</span>`;lg.appendChild(row);});
+  // ----- sparklines
+  document.querySelectorAll('svg.spark').forEach(el=>{
+    const v=el.dataset.vals.split(',').map(Number), lo=Math.min(...v), hi=Math.max(...v), N=v.map(x=>.12+.76*(x-lo)/(hi-lo));
+    const W=320,H=48; el.setAttribute('viewBox',`0 0 ${W} ${H}`); el.setAttribute('preserveAspectRatio','none');
+    const P=pts(N,W,H,true,7), d=path(P,true); const c=getComputedStyle(el.parentElement); const face=c.getPropertyValue('--face').trim();
+    const id='sp'+Math.random().toString(36).slice(2,6);
+    el.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${face}" stop-opacity=".35"/><stop offset="1" stop-color="${face}" stop-opacity="0"/></linearGradient></defs>
+      <path d="${d} L${P[P.length-1][0]} ${H} L${P[0][0]} ${H} Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${face}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    const wrap=document.createElement('div'); wrap.style.cssText='position:relative;margin-top:8px'; el.replaceWith(wrap); el.style.margin='0'; el.style.display='block'; wrap.appendChild(el);
+    const dot=document.createElement('span'); dot.style.cssText=`position:absolute;right:1px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid ${face};box-sizing:border-box;top:calc(${P[P.length-1][1]/H*100}% - 6px)`; wrap.appendChild(dot);
+  });
+  // ----- heatmap
+  const hm=document.getElementById('hm'); if(hm){const vals=[...Array(105).keys()].map(i=>(i*7+Math.floor(i/3))%5), mx=Math.max(...vals);
+    const colr=l=>[ '#F6EEE2','rgba(123,203,143,.35)','rgba(123,203,143,.6)','rgba(123,203,143,.85)','#56A56B'][l];
+    for(let c=0;c<15;c++){const col=document.createElement('div');for(let r=0;r<7;r++){const v=vals[c*7+r],l=v<=0?0:Math.min(4,Math.max(1,Math.ceil(v/mx*4)));const i=document.createElement('i');i.style.background=colr(l);if(l===0)i.style.boxShadow='inset 0 0 0 1.5px #EADFCF';col.appendChild(i);}hm.appendChild(col);}}
 })();
 </script>
 </body>
